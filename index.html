@@ -10,31 +10,37 @@
 <body style="margin:0;padding:0;background:#FFFFFF;">
 
 <style>
-  @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap');
+  @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&display=swap');
 
   /* Squarespace & GitHub Pages host overrides */
-  .page-section:has(#ciore-quickview-v16-root) {
+  .page-section:has(#ciore-quickview-v19-root) {
     padding-top: 0 !important;
     padding-bottom: 0 !important;
     min-height: 0 !important;
-    background: #FFFFFF !important;
+    background: #EFEFF4 !important;
   }
-  .page-section:has(#ciore-quickview-v16-root) .content-wrapper {
+  .page-section:has(#ciore-quickview-v19-root) .content-wrapper {
     padding: 0 !important;
     max-width: none !important;
     background: transparent !important;
   }
 
   /* Root */
-  #ciore-quickview-v16-root {
-    --white:      #FFFFFF;
-    --stone:      #F5F5F7;
-    --obsidian:   #0A0A0A;
-    --ink:        #111113;
-    --slate:      rgba(17, 17, 19, 0.70);
-    --mist:       rgba(17, 17, 19, 0.46);
-    --chartreuse: #D2FF3B;
-    --font:       "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+  #ciore-quickview-v19-root {
+    --white:        #FFFFFF;
+    --canvas:       #EFEFF4;
+    --stone:        #F5F5F7;
+    --obsidian:     #0A0A0A;
+    --ink:          #111113;
+    --slate:        rgba(17, 17, 19, 0.72);
+    --mist:         rgba(17, 17, 19, 0.48);
+    --chartreuse:   #D2FF3B;
+    --glass-bg:     rgba(255, 255, 255, 0.72);
+    --glass-card:   rgba(255, 255, 255, 0.84);
+    --glass-border: 1px solid rgba(255, 255, 255, 0.92);
+    --glass-blur:   blur(28px) saturate(165%);
+    --glass-shadow: 0 12px 36px rgba(0, 0, 0, 0.08);
+    --font:         "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
 
     display: block !important;
     width: 100% !important;
@@ -45,53 +51,56 @@
     font-size: 16px;
     line-height: 1.5;
     color: var(--ink);
-    background: var(--white);
+    background:
+      radial-gradient(900px 520px at 14% 4%, rgba(210, 255, 59, 0.22), transparent 62%),
+      radial-gradient(820px 540px at 88% 18%, rgba(255, 255, 255, 0.95), transparent 60%),
+      var(--canvas);
     -webkit-font-smoothing: antialiased;
     -webkit-text-size-adjust: 100%;
   }
 
-  #ciore-quickview-v16-root *,
-  #ciore-quickview-v16-root *::before,
-  #ciore-quickview-v16-root *::after {
+  #ciore-quickview-v19-root *,
+  #ciore-quickview-v19-root *::before,
+  #ciore-quickview-v19-root *::after {
     box-sizing: border-box;
     font-family: var(--font) !important;
   }
 
-  #ciore-quickview-v16-root h1,
-  #ciore-quickview-v16-root h2,
-  #ciore-quickview-v16-root h3,
-  #ciore-quickview-v16-root h4,
-  #ciore-quickview-v16-root p {
+  #ciore-quickview-v19-root h1,
+  #ciore-quickview-v19-root h2,
+  #ciore-quickview-v19-root h3,
+  #ciore-quickview-v19-root h4,
+  #ciore-quickview-v19-root p {
     margin: 0 !important;
     padding: 0 !important;
     text-transform: none !important;
     border: none !important;
   }
 
-  #ciore-quickview-v16-root a {
+  #ciore-quickview-v19-root a {
     text-decoration: none !important;
     color: inherit !important;
   }
 
-  #ciore-quickview-v16-root button {
+  #ciore-quickview-v19-root button {
     font-family: var(--font) !important;
     touch-action: manipulation;
   }
 
-  #ciore-quickview-v16-root .cq16-wrap {
+  #ciore-quickview-v19-root .cq19-wrap {
     max-width: 1040px;
     margin: 0 auto;
     padding: 0 32px;
   }
 
-  #ciore-quickview-v16-root .cq16-section {
-    background: var(--white);
-    padding: 56px 0 !important;
+  #ciore-quickview-v19-root .cq19-section {
+    background: transparent;
+    padding: 52px 0 !important;
     border: none !important;
     display: block !important;
   }
 
-  #ciore-quickview-v16-root .cq16-eyebrow {
+  #ciore-quickview-v19-root .cq19-eyebrow {
     font-size: 0.72rem !important;
     font-weight: 600 !important;
     letter-spacing: 0.16em !important;
@@ -101,7 +110,7 @@
     display: block !important;
   }
 
-  #ciore-quickview-v16-root .cq16-sec-hed {
+  #ciore-quickview-v19-root .cq19-sec-hed {
     font-size: clamp(26px, 3.6vw, 40px) !important;
     font-weight: 600 !important;
     letter-spacing: -0.03em !important;
@@ -110,7 +119,7 @@
     margin-bottom: 12px !important;
   }
 
-  #ciore-quickview-v16-root .cq16-sec-lead {
+  #ciore-quickview-v19-root .cq19-sec-lead {
     font-size: 0.98rem !important;
     color: var(--slate) !important;
     max-width: 600px;
@@ -118,15 +127,15 @@
   }
 
   /* 01: HERO & INTERACTIVE 3D COUNTRY GLOBE */
-  #ciore-quickview-v16-root .cq16-hero {
-    background: var(--white);
+  #ciore-quickview-v19-root .cq19-hero {
+    background: transparent;
     color: var(--ink);
-    padding: 64px 0 36px !important;
+    padding: 64px 0 32px !important;
     text-align: center;
     position: relative;
   }
 
-  #ciore-quickview-v16-root .cq16-hero-hed {
+  #ciore-quickview-v19-root .cq19-hero-hed {
     font-size: clamp(32px, 4.8vw, 56px) !important;
     font-weight: 600 !important;
     letter-spacing: -0.03em !important;
@@ -136,17 +145,28 @@
     margin: 0 auto 12px !important;
   }
 
-  #ciore-quickview-v16-root .cq16-hero-sub {
+  #ciore-quickview-v19-root .cq19-hero-sub {
     font-size: 1.08rem !important;
     color: var(--slate) !important;
     max-width: 580px;
-    margin: 0 auto 40px !important;
+    margin: 0 auto 10px !important;
     line-height: 1.58 !important;
   }
 
-  #ciore-quickview-v16-root .cq16-hero-stage {
+  #ciore-quickview-v19-root .cq19-hero-globe-note {
+    display: block;
+    max-width: 620px;
+    margin: 0 auto 36px !important;
+    font-size: 0.88rem !important;
+    font-weight: 400 !important;
+    font-style: italic !important;
+    color: var(--mist) !important;
+    line-height: 1.5 !important;
+  }
+
+  #ciore-quickview-v19-root .cq19-hero-stage {
     max-width: 1000px;
-    margin: 0 auto 16px;
+    margin: 0 auto 12px;
     display: grid;
     grid-template-columns: 1.05fr 0.95fr;
     gap: 40px;
@@ -154,14 +174,14 @@
     text-align: left;
   }
 
-  #ciore-quickview-v16-root .cq16-globe-col {
+  #ciore-quickview-v19-root .cq19-globe-col {
     display: flex;
     flex-direction: column;
     align-items: center;
     gap: 14px;
   }
 
-  #ciore-quickview-v16-root .cq16-globe-box {
+  #ciore-quickview-v19-root .cq19-globe-box {
     position: relative;
     width: 100%;
     max-width: 410px;
@@ -173,7 +193,7 @@
     touch-action: none;
   }
 
-  #ciore-quickview-v16-root #cbCountryGlobe {
+  #ciore-quickview-v19-root #cbCountryGlobe {
     width: 100%;
     height: 100%;
     display: block;
@@ -181,11 +201,11 @@
     overflow: visible;
   }
 
-  #ciore-quickview-v16-root #cbCountryGlobe:active {
+  #ciore-quickview-v19-root #cbCountryGlobe:active {
     cursor: grabbing;
   }
 
-  #ciore-quickview-v16-root .cq16-globe-tooltip {
+  #ciore-quickview-v19-root .cq19-globe-tooltip {
     position: absolute;
     top: 10px;
     left: 50%;
@@ -200,23 +220,30 @@
     opacity: 0;
     transition: opacity 0.18s ease;
     white-space: nowrap;
-    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12);
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.14);
     z-index: 20;
   }
 
-  #ciore-quickview-v16-root .cq16-globe-tooltip.visible {
+  #ciore-quickview-v19-root .cq19-globe-tooltip.visible {
     opacity: 1;
   }
 
-  #ciore-quickview-v16-root .cq16-globe-controls {
+  #ciore-quickview-v19-root .cq19-globe-controls {
     display: flex;
     flex-wrap: wrap;
     justify-content: center;
     gap: 6px;
+    padding: 6px;
+    background: var(--glass-bg);
+    backdrop-filter: var(--glass-blur);
+    -webkit-backdrop-filter: var(--glass-blur);
+    border: var(--glass-border);
+    border-radius: 9999px;
+    box-shadow: var(--glass-shadow);
   }
 
-  #ciore-quickview-v16-root .cq16-region-btn {
-    background: var(--stone);
+  #ciore-quickview-v19-root .cq19-region-btn {
+    background: transparent;
     border: none;
     border-radius: 9999px;
     padding: 8px 14px;
@@ -228,13 +255,13 @@
     transition: background 0.18s, color 0.18s;
   }
 
-  #ciore-quickview-v16-root .cq16-region-btn:hover,
-  #ciore-quickview-v16-root .cq16-region-btn.active {
+  #ciore-quickview-v19-root .cq19-region-btn:hover,
+  #ciore-quickview-v19-root .cq19-region-btn.active {
     background: var(--obsidian) !important;
     color: var(--white) !important;
   }
 
-  #ciore-quickview-v16-root .cq16-legend-row {
+  #ciore-quickview-v19-root .cq19-legend-row {
     display: flex;
     align-items: center;
     justify-content: center;
@@ -244,13 +271,13 @@
     color: var(--mist) !important;
   }
 
-  #ciore-quickview-v16-root .cq16-legend-item {
+  #ciore-quickview-v19-root .cq19-legend-item {
     display: inline-flex;
     align-items: center;
     gap: 6px;
   }
 
-  #ciore-quickview-v16-root .cq16-swatch-lit {
+  #ciore-quickview-v19-root .cq19-swatch-lit {
     width: 11px;
     height: 11px;
     border-radius: 50%;
@@ -259,21 +286,25 @@
     box-shadow: 0 0 8px rgba(210, 255, 59, 0.9);
   }
 
-  #ciore-quickview-v16-root .cq16-swatch-unlit {
+  #ciore-quickview-v19-root .cq19-swatch-unlit {
     width: 11px;
     height: 11px;
     border-radius: 50%;
     background: #D6D7DC;
   }
 
-  /* Live Counter Panel */
-  #ciore-quickview-v16-root .cq16-meter-card {
-    background: var(--stone);
+  /* Live Counter Glass Card */
+  #ciore-quickview-v19-root .cq19-meter-card {
+    background: var(--glass-bg);
+    backdrop-filter: var(--glass-blur);
+    -webkit-backdrop-filter: var(--glass-blur);
+    border: var(--glass-border);
+    box-shadow: var(--glass-shadow);
     border-radius: 28px;
     padding: 34px 32px;
   }
 
-  #ciore-quickview-v16-root .cq16-seat-big {
+  #ciore-quickview-v19-root .cq19-seat-big {
     font-size: clamp(2.2rem, 3.8vw, 3rem) !important;
     font-weight: 700 !important;
     letter-spacing: -0.03em !important;
@@ -282,31 +313,30 @@
     margin-bottom: 6px !important;
   }
 
-  #ciore-quickview-v16-root .cq16-seat-sub {
+  #ciore-quickview-v19-root .cq19-seat-sub {
     font-size: 0.92rem !important;
     color: var(--slate) !important;
     margin-bottom: 18px !important;
   }
 
-  #ciore-quickview-v16-root .cq16-track-wrap {
+  #ciore-quickview-v19-root .cq19-track-wrap {
     position: relative;
     width: 100%;
     margin-bottom: 12px;
   }
 
-  #ciore-quickview-v16-root .cq16-bar-labels {
+  #ciore-quickview-v19-root .cq19-bar-labels {
     position: relative;
     width: 100%;
     height: 22px;
     margin-bottom: 6px;
   }
 
-  #ciore-quickview-v16-root .cq16-min-tag {
+  #ciore-quickview-v19-root .cq19-min-tag {
     position: absolute;
     left: 40%;
     transform: translateX(-50%);
     bottom: 0;
-    background: var(--stone);
     padding: 0 4px;
     font-size: 0.70rem !important;
     font-weight: 700 !important;
@@ -316,11 +346,10 @@
     line-height: 1.2;
   }
 
-  #ciore-quickview-v16-root .cq16-goal-tag {
+  #ciore-quickview-v19-root .cq19-goal-tag {
     position: absolute;
     right: 0;
     bottom: 0;
-    background: var(--stone);
     padding-left: 4px;
     font-size: 0.70rem !important;
     font-weight: 600 !important;
@@ -330,13 +359,13 @@
     line-height: 1.2;
   }
 
-  #ciore-quickview-v16-root .cq16-track-area {
+  #ciore-quickview-v19-root .cq19-track-area {
     position: relative;
     width: 100%;
     height: 12px;
   }
 
-  #ciore-quickview-v16-root .cq16-track {
+  #ciore-quickview-v19-root .cq19-track {
     position: relative;
     width: 100%;
     height: 12px;
@@ -346,7 +375,7 @@
     z-index: 2;
   }
 
-  #ciore-quickview-v16-root .cq16-fill {
+  #ciore-quickview-v19-root .cq19-fill {
     height: 100%;
     width: 0%;
     background: var(--obsidian);
@@ -354,7 +383,7 @@
     transition: width 0.7s cubic-bezier(0.16, 1, 0.3, 1);
   }
 
-  #ciore-quickview-v16-root .cq16-min-marker {
+  #ciore-quickview-v19-root .cq19-min-marker {
     position: absolute;
     left: 40%;
     top: -4px;
@@ -365,20 +394,21 @@
     pointer-events: none;
   }
 
-  #ciore-quickview-v16-root .cq16-meter-stats {
+  #ciore-quickview-v19-root .cq19-meter-stats {
     display: flex;
     justify-content: space-between;
+    gap: 8px;
     font-size: 0.82rem !important;
     color: var(--slate) !important;
     margin-bottom: 20px !important;
   }
 
-  #ciore-quickview-v16-root .cq16-feed-box {
+  #ciore-quickview-v19-root .cq19-feed-box {
     padding-top: 12px;
     margin-bottom: 22px;
   }
 
-  #ciore-quickview-v16-root .cq16-feed-title {
+  #ciore-quickview-v19-root .cq19-feed-title {
     font-size: 0.68rem !important;
     font-weight: 600 !important;
     letter-spacing: 0.14em !important;
@@ -387,7 +417,7 @@
     margin-bottom: 8px !important;
   }
 
-  #ciore-quickview-v16-root .cq16-feed-list {
+  #ciore-quickview-v19-root .cq19-feed-list {
     display: flex;
     flex-direction: column;
     gap: 6px;
@@ -395,77 +425,86 @@
     overflow-y: auto;
   }
 
-  #ciore-quickview-v16-root .cq16-feed-item {
+  #ciore-quickview-v19-root .cq19-feed-item {
     font-size: 0.80rem !important;
     color: var(--ink) !important;
     display: flex;
     justify-content: space-between;
     align-items: center;
-    background: var(--white);
+    background: var(--glass-card);
+    border: 1px solid rgba(255, 255, 255, 0.85);
     padding: 7px 12px;
     border-radius: 12px;
   }
 
-  #ciore-quickview-v16-root .cq16-feed-empty {
+  #ciore-quickview-v19-root .cq19-feed-empty {
     font-size: 0.82rem !important;
     color: var(--mist) !important;
-    background: var(--white);
+    background: var(--glass-card);
+    border: 1px solid rgba(255, 255, 255, 0.85);
     padding: 10px 14px;
     border-radius: 12px;
     text-align: center;
   }
 
-  #ciore-quickview-v16-root .cq16-feed-item strong {
+  #ciore-quickview-v19-root .cq19-feed-item strong {
     color: var(--ink);
     font-weight: 700;
   }
 
-  #ciore-quickview-v16-root .cq16-hero-btn {
+  #ciore-quickview-v19-root .cq19-hero-btn {
     display: flex;
     align-items: center;
     justify-content: center;
     width: 100%;
-    min-height: 52px;
-    padding: 13px 20px;
+    min-height: 54px;
+    padding: 14px 22px;
     background: var(--chartreuse) !important;
     color: var(--obsidian) !important;
     font-weight: 700 !important;
-    font-size: clamp(0.84rem, 3.6vw, 0.94rem) !important;
-    line-height: 1.3 !important;
+    font-size: clamp(0.84rem, 3.5vw, 0.94rem) !important;
+    line-height: 1.35 !important;
     text-align: center;
     white-space: normal;
-    word-break: break-word;
+    word-break: normal;
+    overflow-wrap: break-word;
     border-radius: 9999px;
-    transition: opacity 0.16s;
+    box-shadow: 0 8px 24px rgba(210, 255, 59, 0.45);
+    transition: opacity 0.16s, transform 0.16s;
   }
 
-  #ciore-quickview-v16-root .cq16-hero-btn:hover {
-    opacity: 0.88;
+  #ciore-quickview-v19-root .cq19-hero-btn:hover {
+    opacity: 0.90;
+    transform: translateY(-1px);
   }
 
-  /* 02: TABS SECTION */
-  #ciore-quickview-v16-root .cq16-tabs-section {
-    padding: 20px 0 56px !important;
+  /* 02: GLASS BUBBLE TABS SECTION */
+  #ciore-quickview-v19-root .cq19-tabs-section {
+    padding: 16px 0 52px !important;
   }
 
-  #ciore-quickview-v16-root .cq16-tablist-wrap {
+  #ciore-quickview-v19-root .cq19-tablist-wrap {
     margin-bottom: 20px;
     display: flex;
     justify-content: center;
   }
 
-  #ciore-quickview-v16-root .cq16-tablist {
+  #ciore-quickview-v19-root .cq19-tablist {
     display: inline-flex;
     flex-wrap: wrap;
     justify-content: center;
     align-items: center;
-    gap: 6px;
-    background: var(--stone);
+    gap: 4px;
     padding: 6px;
+    background: var(--glass-bg);
+    backdrop-filter: var(--glass-blur);
+    -webkit-backdrop-filter: var(--glass-blur);
+    border: var(--glass-border);
     border-radius: 9999px;
+    box-shadow: var(--glass-shadow);
   }
 
-  #ciore-quickview-v16-root .cq16-tab-btn {
+  #ciore-quickview-v19-root .cq19-tab-btn {
     min-height: 44px;
     border: none;
     border-radius: 9999px;
@@ -475,38 +514,43 @@
     font-weight: 600 !important;
     cursor: pointer;
     transition: background 0.18s ease, color 0.18s ease;
-    padding: 10px 18px;
+    padding: 10px 20px;
     text-align: center;
     line-height: 1.25;
   }
 
-  #ciore-quickview-v16-root .cq16-tab-btn:hover {
+  #ciore-quickview-v19-root .cq19-tab-btn:hover {
     color: var(--ink) !important;
+    background: rgba(255, 255, 255, 0.55);
   }
 
-  #ciore-quickview-v16-root .cq16-tab-btn[aria-selected="true"] {
+  #ciore-quickview-v19-root .cq19-tab-btn[aria-selected="true"] {
     background: var(--obsidian) !important;
     color: var(--white) !important;
   }
 
-  #ciore-quickview-v16-root .cq16-tab-btn:focus-visible {
+  #ciore-quickview-v19-root .cq19-tab-btn:focus-visible {
     outline: 2px solid var(--ink);
     outline-offset: 2px;
   }
 
-  #ciore-quickview-v16-root .cq16-tabpanel {
+  #ciore-quickview-v19-root .cq19-tabpanel {
     display: none;
-    background: var(--stone);
+    background: var(--glass-bg);
+    backdrop-filter: var(--glass-blur);
+    -webkit-backdrop-filter: var(--glass-blur);
+    border: var(--glass-border);
+    box-shadow: var(--glass-shadow);
     border-radius: 32px;
     padding: 38px 40px;
   }
 
-  #ciore-quickview-v16-root .cq16-tabpanel.active {
+  #ciore-quickview-v19-root .cq19-tabpanel.active {
     display: block;
-    animation: cq16FadeUp 0.28s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    animation: cq19FadeUp 0.28s cubic-bezier(0.16, 1, 0.3, 1) forwards;
   }
 
-  #ciore-quickview-v16-root .cq16-tab-hed {
+  #ciore-quickview-v19-root .cq19-tab-hed {
     font-size: clamp(22px, 3.2vw, 34px) !important;
     font-weight: 600 !important;
     letter-spacing: -0.025em !important;
@@ -515,7 +559,7 @@
     margin-bottom: 14px !important;
   }
 
-  #ciore-quickview-v16-root .cq16-tab-lead {
+  #ciore-quickview-v19-root .cq19-tab-lead {
     font-size: 0.96rem !important;
     color: var(--slate) !important;
     line-height: 1.62 !important;
@@ -523,15 +567,16 @@
     margin-bottom: 24px !important;
   }
 
-  /* TAB 1: WHAT THIS IS (VISUAL 3-STEP FLOW) */
-  #ciore-quickview-v16-root .cq16-idea-grid {
+  /* TAB 1: WHAT THIS IS */
+  #ciore-quickview-v19-root .cq19-idea-grid {
     display: grid;
     grid-template-columns: repeat(3, 1fr);
     gap: 14px;
   }
 
-  #ciore-quickview-v16-root .cq16-idea-card {
-    background: var(--white);
+  #ciore-quickview-v19-root .cq19-idea-card {
+    background: var(--glass-card);
+    border: 1px solid rgba(255, 255, 255, 0.9);
     border-radius: 22px;
     padding: 24px 22px;
     display: flex;
@@ -539,7 +584,7 @@
     gap: 10px;
   }
 
-  #ciore-quickview-v16-root .cq16-step-pill {
+  #ciore-quickview-v19-root .cq19-step-pill {
     display: inline-flex;
     align-items: center;
     gap: 8px;
@@ -550,7 +595,7 @@
     color: var(--mist) !important;
   }
 
-  #ciore-quickview-v16-root .cq16-step-dot {
+  #ciore-quickview-v19-root .cq19-step-dot {
     width: 24px;
     height: 24px;
     border-radius: 50%;
@@ -563,7 +608,7 @@
     justify-content: center;
   }
 
-  #ciore-quickview-v16-root .cq16-idea-card h3 {
+  #ciore-quickview-v19-root .cq19-idea-card h3 {
     font-size: 1.04rem !important;
     font-weight: 600 !important;
     letter-spacing: -0.02em !important;
@@ -571,28 +616,29 @@
     line-height: 1.25 !important;
   }
 
-  #ciore-quickview-v16-root .cq16-idea-card p {
+  #ciore-quickview-v19-root .cq19-idea-card p {
     font-size: 0.90rem !important;
     color: var(--slate) !important;
     line-height: 1.58 !important;
   }
 
   /* TAB 2: WHY */
-  #ciore-quickview-v16-root .cq16-brings-hed {
+  #ciore-quickview-v19-root .cq19-brings-hed {
     font-size: 1.04rem !important;
     font-weight: 600 !important;
     color: var(--ink) !important;
     margin-bottom: 12px !important;
   }
 
-  #ciore-quickview-v16-root .cq16-brings-grid {
+  #ciore-quickview-v19-root .cq19-brings-grid {
     display: grid;
     grid-template-columns: repeat(3, 1fr);
     gap: 12px;
   }
 
-  #ciore-quickview-v16-root .cq16-brings-card {
-    background: var(--white);
+  #ciore-quickview-v19-root .cq19-brings-card {
+    background: var(--glass-card);
+    border: 1px solid rgba(255, 255, 255, 0.9);
     border-radius: 20px;
     padding: 20px 18px;
     font-size: 0.90rem !important;
@@ -602,15 +648,16 @@
   }
 
   /* TAB 3: THE KIT + PARTNER MAKERS */
-  #ciore-quickview-v16-root .cq16-kit-stack {
+  #ciore-quickview-v19-root .cq19-kit-stack {
     display: flex;
     flex-direction: column;
     gap: 18px;
     margin-bottom: 28px;
   }
 
-  #ciore-quickview-v16-root .cq16-kit-card {
-    background: var(--white);
+  #ciore-quickview-v19-root .cq19-kit-card {
+    background: var(--glass-card);
+    border: 1px solid rgba(255, 255, 255, 0.9);
     border-radius: 26px;
     padding: 28px 30px;
     display: grid;
@@ -619,7 +666,7 @@
     align-items: center;
   }
 
-  #ciore-quickview-v16-root .cq16-kit-artifact {
+  #ciore-quickview-v19-root .cq19-kit-artifact {
     width: 100%;
     aspect-ratio: 4 / 3;
     border-radius: 18px;
@@ -627,14 +674,14 @@
     overflow: hidden;
   }
 
-  #ciore-quickview-v16-root .cq16-kit-artifact img {
+  #ciore-quickview-v19-root .cq19-kit-artifact img {
     width: 100%;
     height: 100%;
     object-fit: cover;
     display: block;
   }
 
-  #ciore-quickview-v16-root .cq16-kit-kicker {
+  #ciore-quickview-v19-root .cq19-kit-kicker {
     font-size: 0.70rem !important;
     font-weight: 600 !important;
     letter-spacing: 0.14em !important;
@@ -644,7 +691,7 @@
     margin-bottom: 6px !important;
   }
 
-  #ciore-quickview-v16-root .cq16-kit-copy h3 {
+  #ciore-quickview-v19-root .cq19-kit-copy h3 {
     font-size: clamp(20px, 2.4vw, 26px) !important;
     font-weight: 600 !important;
     letter-spacing: -0.025em !important;
@@ -653,20 +700,20 @@
     line-height: 1.18 !important;
   }
 
-  #ciore-quickview-v16-root .cq16-kit-copy p {
+  #ciore-quickview-v19-root .cq19-kit-copy p {
     font-size: 0.92rem !important;
     color: var(--slate) !important;
     line-height: 1.62 !important;
     margin-bottom: 14px !important;
   }
 
-  #ciore-quickview-v16-root .cq16-kit-chips {
+  #ciore-quickview-v19-root .cq19-kit-chips {
     display: flex;
     flex-wrap: wrap;
     gap: 8px;
   }
 
-  #ciore-quickview-v16-root .cq16-kit-chip {
+  #ciore-quickview-v19-root .cq19-kit-chip {
     background: var(--stone);
     border-radius: 9999px;
     padding: 7px 14px;
@@ -676,39 +723,40 @@
   }
 
   /* Makers inside The Kit tab */
-  #ciore-quickview-v16-root .cq16-makers-hed {
+  #ciore-quickview-v19-root .cq19-makers-hed {
     font-size: 1.18rem !important;
     font-weight: 600 !important;
     letter-spacing: -0.02em !important;
     margin-bottom: 6px !important;
   }
 
-  #ciore-quickview-v16-root .cq16-makers-sub {
+  #ciore-quickview-v19-root .cq19-makers-sub {
     font-size: 0.90rem !important;
     color: var(--slate) !important;
     margin-bottom: 16px !important;
   }
 
-  #ciore-quickview-v16-root .cq16-makers-grid {
+  #ciore-quickview-v19-root .cq19-makers-grid {
     display: grid;
     grid-template-columns: repeat(2, 1fr);
     gap: 16px;
     align-items: start;
   }
 
-  #ciore-quickview-v16-root .cq16-maker-card {
-    background: var(--white);
+  #ciore-quickview-v19-root .cq19-maker-card {
+    background: var(--glass-card);
+    border: 1px solid rgba(255, 255, 255, 0.9);
     border-radius: 24px;
     padding: 0;
     overflow: hidden;
     transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1);
   }
 
-  #ciore-quickview-v16-root .cq16-maker-card:hover {
+  #ciore-quickview-v19-root .cq19-maker-card:hover {
     transform: translateY(-2px);
   }
 
-  #ciore-quickview-v16-root .cq16-maker-trigger {
+  #ciore-quickview-v19-root .cq19-maker-trigger {
     width: 100%;
     background: transparent;
     border: none;
@@ -722,13 +770,13 @@
     appearance: none;
   }
 
-  #ciore-quickview-v16-root .cq16-maker-trigger:focus-visible {
+  #ciore-quickview-v19-root .cq19-maker-trigger:focus-visible {
     outline: 2px solid var(--ink);
     outline-offset: -4px;
     border-radius: 24px;
   }
 
-  #ciore-quickview-v16-root .cq16-maker-logo-box {
+  #ciore-quickview-v19-root .cq19-maker-logo-box {
     width: 100%;
     height: 82px;
     background: var(--white);
@@ -741,7 +789,7 @@
     overflow: hidden;
   }
 
-  #ciore-quickview-v16-root .cq16-maker-logo-box img {
+  #ciore-quickview-v19-root .cq19-maker-logo-box img {
     max-height: 44px;
     max-width: 160px;
     width: auto;
@@ -751,7 +799,7 @@
     mix-blend-mode: multiply;
   }
 
-  #ciore-quickview-v16-root .cq16-maker-wordmark--gomi {
+  #ciore-quickview-v19-root .cq19-maker-wordmark--gomi {
     font-weight: 700 !important;
     letter-spacing: -0.05em !important;
     text-transform: lowercase !important;
@@ -760,7 +808,7 @@
     line-height: 1 !important;
   }
 
-  #ciore-quickview-v16-root .cq16-maker-bottom-row {
+  #ciore-quickview-v19-root .cq19-maker-bottom-row {
     width: 100%;
     display: flex;
     align-items: center;
@@ -768,7 +816,7 @@
     gap: 12px;
   }
 
-  #ciore-quickview-v16-root .cq16-maker-loc {
+  #ciore-quickview-v19-root .cq19-maker-loc {
     font-size: 0.68rem !important;
     font-weight: 600 !important;
     letter-spacing: 0.14em !important;
@@ -777,7 +825,7 @@
     display: block;
   }
 
-  #ciore-quickview-v16-root .cq16-maker-toggle {
+  #ciore-quickview-v19-root .cq19-maker-toggle {
     width: 32px;
     height: 32px;
     border-radius: 9999px;
@@ -792,13 +840,13 @@
     transition: background 0.25s ease, color 0.25s ease, transform 0.32s cubic-bezier(0.16, 1, 0.3, 1);
   }
 
-  #ciore-quickview-v16-root .cq16-maker-card[data-open="true"] .cq16-maker-toggle {
+  #ciore-quickview-v19-root .cq19-maker-card[data-open="true"] .cq19-maker-toggle {
     background: var(--ink);
     color: var(--white);
     transform: rotate(45deg);
   }
 
-  #ciore-quickview-v16-root .cq16-maker-body {
+  #ciore-quickview-v19-root .cq19-maker-body {
     display: grid;
     grid-template-rows: 0fr;
     opacity: 0;
@@ -807,36 +855,38 @@
       opacity 0.28s cubic-bezier(0.16, 1, 0.3, 1);
   }
 
-  #ciore-quickview-v16-root .cq16-maker-card[data-open="true"] .cq16-maker-body {
+  #ciore-quickview-v19-root .cq19-maker-card[data-open="true"] .cq19-maker-body {
     grid-template-rows: 1fr;
     opacity: 1;
   }
 
-  #ciore-quickview-v16-root .cq16-maker-inner {
+  #ciore-quickview-v19-root .cq19-maker-inner {
     overflow: hidden;
   }
 
-  #ciore-quickview-v16-root .cq16-maker-desc {
+  #ciore-quickview-v19-root .cq19-maker-desc {
     padding: 0 22px 22px !important;
     font-size: 0.88rem !important;
     color: var(--slate) !important;
     line-height: 1.6 !important;
   }
 
-  #ciore-quickview-v16-root .cq16-maker-desc + .cq16-maker-desc {
+  #ciore-quickview-v19-root .cq19-maker-desc + .cq19-maker-desc {
     margin-top: -10px !important;
   }
 
   /* TAB 4: DATES AND COST */
-  #ciore-quickview-v16-root .cq16-dc-stack {
+  #ciore-quickview-v19-root .cq19-dc-stack {
     display: flex;
     flex-direction: column;
     gap: 16px;
   }
 
-  #ciore-quickview-v16-root .cq16-price-card {
+  #ciore-quickview-v19-root .cq19-price-card {
     position: relative;
-    background: var(--obsidian);
+    background: rgba(10, 10, 10, 0.92);
+    backdrop-filter: var(--glass-blur);
+    -webkit-backdrop-filter: var(--glass-blur);
     color: var(--white) !important;
     border-radius: 26px;
     padding: 30px 32px;
@@ -847,19 +897,19 @@
     flex-wrap: wrap;
   }
 
-  #ciore-quickview-v16-root .cq16-price-card .cq16-eyebrow {
+  #ciore-quickview-v19-root .cq19-price-card .cq19-eyebrow {
     color: var(--chartreuse) !important;
     margin-bottom: 6px !important;
   }
 
-  #ciore-quickview-v16-root .cq16-price-row {
+  #ciore-quickview-v19-root .cq19-price-row {
     display: flex;
     align-items: center;
     gap: 12px;
     margin-bottom: 6px;
   }
 
-  #ciore-quickview-v16-root .cq16-price-big {
+  #ciore-quickview-v19-root .cq19-price-big {
     font-size: clamp(2.1rem, 3.6vw, 2.9rem) !important;
     font-weight: 700 !important;
     letter-spacing: -0.03em !important;
@@ -867,7 +917,7 @@
     color: var(--white) !important;
   }
 
-  #ciore-quickview-v16-root .cq16-info-btn {
+  #ciore-quickview-v19-root .cq19-info-btn {
     width: 30px;
     height: 30px;
     border-radius: 50%;
@@ -884,20 +934,20 @@
     transition: background 0.18s, color 0.18s, border-color 0.18s;
   }
 
-  #ciore-quickview-v16-root .cq16-info-btn:hover,
-  #ciore-quickview-v16-root .cq16-info-btn[aria-expanded="true"] {
+  #ciore-quickview-v19-root .cq19-info-btn:hover,
+  #ciore-quickview-v19-root .cq19-info-btn[aria-expanded="true"] {
     background: var(--chartreuse) !important;
     color: var(--obsidian) !important;
     border-color: var(--chartreuse);
   }
 
-  #ciore-quickview-v16-root .cq16-price-includes {
+  #ciore-quickview-v19-root .cq19-price-includes {
     font-size: 0.92rem !important;
     color: rgba(255, 255, 255, 0.78) !important;
     line-height: 1.52 !important;
   }
 
-  #ciore-quickview-v16-root .cq16-info-popover {
+  #ciore-quickview-v19-root .cq19-info-popover {
     display: none;
     width: 100%;
     background: rgba(255, 255, 255, 0.10);
@@ -908,12 +958,12 @@
     line-height: 1.56 !important;
   }
 
-  #ciore-quickview-v16-root .cq16-info-popover.open {
+  #ciore-quickview-v19-root .cq19-info-popover.open {
     display: block;
-    animation: cq16FadeUp 0.22s ease forwards;
+    animation: cq19FadeUp 0.22s ease forwards;
   }
 
-  #ciore-quickview-v16-root .cq16-price-tag {
+  #ciore-quickview-v19-root .cq19-price-tag {
     display: inline-flex;
     align-items: center;
     background: rgba(255, 255, 255, 0.12);
@@ -925,14 +975,15 @@
     white-space: nowrap;
   }
 
-  #ciore-quickview-v16-root .cq16-dates-grid {
+  #ciore-quickview-v19-root .cq19-dates-grid {
     display: grid;
     grid-template-columns: repeat(2, 1fr);
     gap: 12px;
   }
 
-  #ciore-quickview-v16-root .cq16-date-card {
-    background: var(--white);
+  #ciore-quickview-v19-root .cq19-date-card {
+    background: var(--glass-card);
+    border: 1px solid rgba(255, 255, 255, 0.9);
     border-radius: 20px;
     padding: 18px 22px;
     display: flex;
@@ -940,39 +991,43 @@
     gap: 4px;
   }
 
-  #ciore-quickview-v16-root .cq16-date-stat {
+  #ciore-quickview-v19-root .cq19-date-stat {
     font-size: 1.04rem !important;
     font-weight: 700 !important;
     letter-spacing: -0.02em !important;
     color: var(--ink) !important;
   }
 
-  #ciore-quickview-v16-root .cq16-date-title {
+  #ciore-quickview-v19-root .cq19-date-title {
     font-size: 0.88rem !important;
     color: var(--slate) !important;
   }
 
-  /* 03: CLAIM FORM */
-  #ciore-quickview-v16-root .cq16-form-card {
+  /* 03: CLAIM FORM (GLASS CONTAINER) */
+  #ciore-quickview-v19-root .cq19-form-card {
     max-width: 540px;
     margin: 0 auto !important;
-    background: var(--stone);
+    background: var(--glass-bg);
+    backdrop-filter: var(--glass-blur);
+    -webkit-backdrop-filter: var(--glass-blur);
+    border: var(--glass-border);
+    box-shadow: var(--glass-shadow);
     border-radius: 28px;
     padding: 40px 42px;
   }
 
-  #ciore-quickview-v16-root .cq16-form-card h2 {
+  #ciore-quickview-v19-root .cq19-form-card h2 {
     font-size: clamp(24px, 3vw, 34px) !important;
     font-weight: 600 !important;
     letter-spacing: -0.025em !important;
     margin-bottom: 22px !important;
   }
 
-  #ciore-quickview-v16-root .cq16-field {
+  #ciore-quickview-v19-root .cq19-field {
     margin-bottom: 16px;
   }
 
-  #ciore-quickview-v16-root .cq16-field label {
+  #ciore-quickview-v19-root .cq19-field label {
     display: block;
     font-size: 0.74rem;
     font-weight: 600;
@@ -982,28 +1037,29 @@
     margin-bottom: 8px;
   }
 
-  #ciore-quickview-v16-root .cq16-field input,
-  #ciore-quickview-v16-root .cq16-field select,
-  #ciore-quickview-v16-root .cq16-field textarea {
+  #ciore-quickview-v19-root .cq19-field input,
+  #ciore-quickview-v19-root .cq19-field select,
+  #ciore-quickview-v19-root .cq19-field textarea {
     width: 100%;
     padding: 14px 16px;
     border-radius: 14px;
     border: 1px solid rgba(17, 17, 19, 0.12);
-    background: var(--white);
+    background: rgba(255, 255, 255, 0.92);
     color: var(--ink);
     font-size: 16px;
     resize: vertical;
   }
 
-  #ciore-quickview-v16-root .cq16-field input:focus,
-  #ciore-quickview-v16-root .cq16-field select:focus,
-  #ciore-quickview-v16-root .cq16-field textarea:focus {
+  #ciore-quickview-v19-root .cq19-field input:focus,
+  #ciore-quickview-v19-root .cq19-field select:focus,
+  #ciore-quickview-v19-root .cq19-field textarea:focus {
     outline: none;
     border-color: var(--ink);
+    background: var(--white);
   }
 
   /* Bot Honeypot (Invisible to humans) */
-  #ciore-quickview-v16-root .cq16-hp-wrap {
+  #ciore-quickview-v19-root .cq19-hp-wrap {
     position: absolute !important;
     left: -9999px !important;
     width: 1px !important;
@@ -1013,14 +1069,14 @@
     pointer-events: none !important;
   }
 
-  #ciore-quickview-v16-root .cq16-field-hint {
+  #ciore-quickview-v19-root .cq19-field-hint {
     font-size: 0.84rem !important;
     color: var(--slate) !important;
     line-height: 1.5 !important;
     margin-bottom: 10px !important;
   }
 
-  #ciore-quickview-v16-root .cq16-form-error {
+  #ciore-quickview-v19-root .cq19-form-error {
     display: none;
     background: #FFF1F0;
     color: #9E2A2B !important;
@@ -1031,13 +1087,13 @@
     margin-top: 12px !important;
   }
 
-  #ciore-quickview-v16-root .cq16-btn-row {
+  #ciore-quickview-v19-root .cq19-btn-row {
     display: flex;
     gap: 10px;
     margin-top: 22px;
   }
 
-  #ciore-quickview-v16-root .cq16-claim-note {
+  #ciore-quickview-v19-root .cq19-claim-note {
     margin-top: 12px !important;
     font-size: 0.82rem !important;
     color: var(--slate) !important;
@@ -1045,16 +1101,17 @@
     line-height: 1.5 !important;
   }
 
-  #ciore-quickview-v16-root .cq16-claim-note a {
+  #ciore-quickview-v19-root .cq19-claim-note a {
     color: var(--ink) !important;
     font-weight: 600 !important;
     text-decoration: underline !important;
     text-underline-offset: 3px;
   }
 
-  #ciore-quickview-v16-root .cq16-submit {
+  #ciore-quickview-v19-root .cq19-submit {
     flex: 1;
     min-height: 52px;
+    padding: 14px 20px;
     border: none;
     border-radius: 9999px;
     background: var(--chartreuse);
@@ -1065,46 +1122,46 @@
     transition: opacity 0.16s;
   }
 
-  #ciore-quickview-v16-root .cq16-submit:hover {
+  #ciore-quickview-v19-root .cq19-submit:hover {
     opacity: 0.88;
   }
 
-  #ciore-quickview-v16-root .cq16-loading-box {
+  #ciore-quickview-v19-root .cq19-loading-box {
     display: none;
     padding: 36px 20px;
     text-align: center;
   }
 
-  #ciore-quickview-v16-root .cq16-spinner {
+  #ciore-quickview-v19-root .cq19-spinner {
     width: 34px;
     height: 34px;
     margin: 0 auto 14px;
     border: 3px solid rgba(17, 17, 19, 0.14);
     border-top-color: var(--ink);
     border-radius: 50%;
-    animation: cq16Spin 0.75s linear infinite;
+    animation: cq19Spin 0.75s linear infinite;
   }
 
-  #ciore-quickview-v16-root .cq16-loading-text {
+  #ciore-quickview-v19-root .cq19-loading-text {
     font-size: 0.94rem !important;
     font-weight: 600 !important;
     color: var(--slate) !important;
   }
 
-  @keyframes cq16Spin {
+  @keyframes cq19Spin {
     to { transform: rotate(360deg); }
   }
 
-  #ciore-quickview-v16-root .cq16-confirm {
+  #ciore-quickview-v19-root .cq19-confirm {
     display: none;
     padding: 28px 26px;
     border-radius: 22px;
     background: var(--white);
     color: var(--ink);
-    animation: cq16FadeUp 0.35s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    animation: cq19FadeUp 0.35s cubic-bezier(0.16, 1, 0.3, 1) forwards;
   }
 
-  #ciore-quickview-v16-root .cq16-confirm-badge {
+  #ciore-quickview-v19-root .cq19-confirm-badge {
     display: inline-flex;
     align-items: center;
     gap: 8px;
@@ -1118,7 +1175,7 @@
     margin-bottom: 14px;
   }
 
-  #ciore-quickview-v16-root .cq16-confirm-check {
+  #ciore-quickview-v19-root .cq19-confirm-check {
     display: inline-flex;
     align-items: center;
     justify-content: center;
@@ -1131,7 +1188,7 @@
     font-weight: 700;
   }
 
-  #ciore-quickview-v16-root .cq16-confirm h3 {
+  #ciore-quickview-v19-root .cq19-confirm h3 {
     color: var(--ink) !important;
     font-size: 1.28rem !important;
     font-weight: 700 !important;
@@ -1139,20 +1196,20 @@
     margin-bottom: 10px !important;
   }
 
-  #ciore-quickview-v16-root .cq16-confirm p {
+  #ciore-quickview-v19-root .cq19-confirm p {
     font-size: 0.95rem !important;
     color: var(--slate) !important;
     line-height: 1.62 !important;
   }
 
-  #ciore-quickview-v16-root .cq16-confirm-actions {
+  #ciore-quickview-v19-root .cq19-confirm-actions {
     display: flex;
     flex-wrap: wrap;
     gap: 10px;
     margin-top: 20px;
   }
 
-  #ciore-quickview-v16-root .cq16-globe-jump-btn {
+  #ciore-quickview-v19-root .cq19-globe-jump-btn {
     display: inline-flex;
     align-items: center;
     justify-content: center;
@@ -1167,36 +1224,40 @@
     border: none;
   }
 
-  /* 04: FREQUENTLY ASKED QUESTIONS (TOPIC PILLS + COMPACT SCROLLABLE BOX, ALL CLOSED BY DEFAULT) */
-  #ciore-quickview-v16-root .cq16-faq-header {
+  /* 04: FREQUENTLY ASKED QUESTIONS (GLASS BUBBLE PILLS + GLASS SCROLLABLE BOX) */
+  #ciore-quickview-v19-root .cq19-faq-header {
     text-align: center;
     max-width: 640px;
     margin: 0 auto 22px;
   }
 
-  #ciore-quickview-v16-root .cq16-faq-header .cq16-sec-lead {
+  #ciore-quickview-v19-root .cq19-faq-header .cq19-sec-lead {
     margin: 0 auto !important;
   }
 
-  #ciore-quickview-v16-root .cq16-faq-cats-wrap {
+  #ciore-quickview-v19-root .cq19-faq-cats-wrap {
     max-width: 820px;
     margin: 0 auto 14px;
     display: flex;
     justify-content: center;
   }
 
-  #ciore-quickview-v16-root .cq16-faq-cats {
+  #ciore-quickview-v19-root .cq19-faq-cats {
     display: flex;
     flex-wrap: wrap;
     justify-content: center;
     align-items: center;
-    gap: 6px;
-    background: var(--stone);
+    gap: 4px;
     padding: 6px;
-    border-radius: 26px;
+    background: var(--glass-bg);
+    backdrop-filter: var(--glass-blur);
+    -webkit-backdrop-filter: var(--glass-blur);
+    border: var(--glass-border);
+    border-radius: 9999px;
+    box-shadow: var(--glass-shadow);
   }
 
-  #ciore-quickview-v16-root .cq16-faq-cat-btn {
+  #ciore-quickview-v19-root .cq19-faq-cat-btn {
     min-height: 38px;
     border: none;
     border-radius: 9999px;
@@ -1211,24 +1272,29 @@
     transition: background 0.18s ease, color 0.18s ease;
   }
 
-  #ciore-quickview-v16-root .cq16-faq-cat-btn:hover {
+  #ciore-quickview-v19-root .cq19-faq-cat-btn:hover {
     color: var(--ink) !important;
+    background: rgba(255, 255, 255, 0.55);
   }
 
-  #ciore-quickview-v16-root .cq16-faq-cat-btn.active {
+  #ciore-quickview-v19-root .cq19-faq-cat-btn.active {
     background: var(--obsidian) !important;
     color: var(--white) !important;
   }
 
-  #ciore-quickview-v16-root .cq16-faq-box {
+  #ciore-quickview-v19-root .cq19-faq-box {
     max-width: 820px;
     margin: 0 auto !important;
-    background: var(--stone);
+    background: var(--glass-bg);
+    backdrop-filter: var(--glass-blur);
+    -webkit-backdrop-filter: var(--glass-blur);
+    border: var(--glass-border);
+    box-shadow: var(--glass-shadow);
     border-radius: 28px;
     padding: 14px;
   }
 
-  #ciore-quickview-v16-root .cq16-faq-scroll {
+  #ciore-quickview-v19-root .cq19-faq-scroll {
     max-height: 360px;
     overflow-y: auto;
     -webkit-overflow-scrolling: touch;
@@ -1238,27 +1304,28 @@
     padding-right: 4px;
   }
 
-  #ciore-quickview-v16-root .cq16-faq-scroll::-webkit-scrollbar {
+  #ciore-quickview-v19-root .cq19-faq-scroll::-webkit-scrollbar {
     width: 6px;
   }
 
-  #ciore-quickview-v16-root .cq16-faq-scroll::-webkit-scrollbar-thumb {
+  #ciore-quickview-v19-root .cq19-faq-scroll::-webkit-scrollbar-thumb {
     background: rgba(17, 17, 19, 0.18);
     border-radius: 9999px;
   }
 
-  #ciore-quickview-v16-root .cq16-faq-item {
-    background: var(--white);
+  #ciore-quickview-v19-root .cq19-faq-item {
+    background: var(--glass-card);
+    border: 1px solid rgba(255, 255, 255, 0.9);
     border-radius: 18px;
     overflow: hidden;
     flex-shrink: 0;
   }
 
-  #ciore-quickview-v16-root .cq16-faq-item.is-hidden {
+  #ciore-quickview-v19-root .cq19-faq-item.is-hidden {
     display: none;
   }
 
-  #ciore-quickview-v16-root .cq16-faq-trigger {
+  #ciore-quickview-v19-root .cq19-faq-trigger {
     width: 100%;
     background: transparent;
     border: none;
@@ -1273,20 +1340,20 @@
     appearance: none;
   }
 
-  #ciore-quickview-v16-root .cq16-faq-trigger:focus-visible {
+  #ciore-quickview-v19-root .cq19-faq-trigger:focus-visible {
     outline: 2px solid var(--ink);
     outline-offset: -3px;
     border-radius: 18px;
   }
 
-  #ciore-quickview-v16-root .cq16-faq-q {
+  #ciore-quickview-v19-root .cq19-faq-q {
     font-size: 0.94rem !important;
     font-weight: 600 !important;
     line-height: 1.38 !important;
     color: var(--ink) !important;
   }
 
-  #ciore-quickview-v16-root .cq16-faq-plus {
+  #ciore-quickview-v19-root .cq19-faq-plus {
     width: 30px;
     height: 30px;
     border-radius: 9999px;
@@ -1301,29 +1368,29 @@
     transition: background 0.22s ease, color 0.22s ease, transform 0.28s cubic-bezier(0.16, 1, 0.3, 1);
   }
 
-  #ciore-quickview-v16-root .cq16-faq-item[data-open="true"] .cq16-faq-plus {
+  #ciore-quickview-v19-root .cq19-faq-item[data-open="true"] .cq19-faq-plus {
     background: var(--obsidian);
     color: var(--chartreuse);
     transform: rotate(45deg);
   }
 
-  #ciore-quickview-v16-root .cq16-faq-body {
+  #ciore-quickview-v19-root .cq19-faq-body {
     display: none;
     padding: 0 18px 18px;
   }
 
-  #ciore-quickview-v16-root .cq16-faq-item[data-open="true"] .cq16-faq-body {
+  #ciore-quickview-v19-root .cq19-faq-item[data-open="true"] .cq19-faq-body {
     display: block;
-    animation: cq16FadeUp 0.22s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    animation: cq19FadeUp 0.22s cubic-bezier(0.16, 1, 0.3, 1) forwards;
   }
 
-  #ciore-quickview-v16-root .cq16-faq-answer-card {
+  #ciore-quickview-v19-root .cq19-faq-answer-card {
     background: var(--stone);
     border-radius: 14px;
     padding: 14px 16px;
   }
 
-  #ciore-quickview-v16-root .cq16-qa-kicker {
+  #ciore-quickview-v19-root .cq19-qa-kicker {
     display: inline-block;
     background: var(--chartreuse);
     color: var(--obsidian) !important;
@@ -1336,192 +1403,215 @@
     margin-bottom: 8px;
   }
 
-  #ciore-quickview-v16-root .cq16-faq-answer-card p {
+  #ciore-quickview-v19-root .cq19-faq-answer-card p {
     font-size: 0.92rem !important;
     color: var(--slate) !important;
     line-height: 1.6 !important;
   }
 
-  #ciore-quickview-v16-root .cq16-faq-scroll-hint {
+  #ciore-quickview-v19-root .cq19-faq-scroll-hint {
     text-align: center;
     font-size: 0.76rem !important;
     color: var(--mist) !important;
     padding-top: 10px !important;
   }
 
-  @keyframes cq16FadeUp {
+  @keyframes cq19FadeUp {
     from { opacity: 0; transform: translateY(8px); }
     to   { opacity: 1; transform: translateY(0); }
   }
 
   /* REDUCED MOTION */
   @media (prefers-reduced-motion: reduce) {
-    #ciore-quickview-v16-root .cq16-fill,
-    #ciore-quickview-v16-root .cq16-maker-card,
-    #ciore-quickview-v16-root .cq16-maker-toggle,
-    #ciore-quickview-v16-root .cq16-maker-body,
-    #ciore-quickview-v16-root .cq16-tabpanel.active,
-    #ciore-quickview-v16-root .cq16-spinner {
+    #ciore-quickview-v19-root .cq19-fill,
+    #ciore-quickview-v19-root .cq19-maker-card,
+    #ciore-quickview-v19-root .cq19-maker-toggle,
+    #ciore-quickview-v19-root .cq19-maker-body,
+    #ciore-quickview-v19-root .cq19-tabpanel.active,
+    #ciore-quickview-v19-root .cq19-spinner {
       animation: none !important;
     }
   }
 
   /* MOBILE & TABLET */
   @media (max-width: 860px) {
-    #ciore-quickview-v16-root .cq16-wrap { padding: 0 20px; }
-    #ciore-quickview-v16-root .cq16-hero-stage,
-    #ciore-quickview-v16-root .cq16-idea-grid,
-    #ciore-quickview-v16-root .cq16-brings-grid,
-    #ciore-quickview-v16-root .cq16-kit-card,
-    #ciore-quickview-v16-root .cq16-makers-grid,
-    #ciore-quickview-v16-root .cq16-dates-grid { grid-template-columns: 1fr; }
+    #ciore-quickview-v19-root .cq19-wrap { padding: 0 18px; }
+    #ciore-quickview-v19-root .cq19-hero-stage,
+    #ciore-quickview-v19-root .cq19-idea-grid,
+    #ciore-quickview-v19-root .cq19-brings-grid,
+    #ciore-quickview-v19-root .cq19-kit-card,
+    #ciore-quickview-v19-root .cq19-makers-grid,
+    #ciore-quickview-v19-root .cq19-dates-grid { grid-template-columns: 1fr; }
 
-    #ciore-quickview-v16-root .cq16-hero-stage { text-align: center; gap: 28px; }
-    #ciore-quickview-v16-root .cq16-meter-card { text-align: left; }
-    #ciore-quickview-v16-root .cq16-globe-box { max-width: 340px; }
-    #ciore-quickview-v16-root .cq16-tabpanel { padding: 28px 22px; }
-    #ciore-quickview-v16-root .cq16-form-card { padding: 28px 22px; }
+    #ciore-quickview-v19-root .cq19-hero-stage { text-align: center; gap: 28px; }
+    #ciore-quickview-v19-root .cq19-meter-card { text-align: left; }
+    #ciore-quickview-v19-root .cq19-globe-box { max-width: 340px; }
+    #ciore-quickview-v19-root .cq19-tabpanel { padding: 28px 22px; }
+    #ciore-quickview-v19-root .cq19-form-card { padding: 28px 22px; }
   }
 
   @media (max-width: 600px) {
-    #ciore-quickview-v16-root .cq16-hero { padding: 48px 0 28px !important; }
-    #ciore-quickview-v16-root .cq16-section { padding: 44px 0 !important; }
-    #ciore-quickview-v16-root .cq16-globe-box { max-width: 300px; }
-    #ciore-quickview-v16-root .cq16-meter-card { padding: 26px 22px; }
-    #ciore-quickview-v16-root .cq16-tablist {
+    #ciore-quickview-v19-root .cq19-hero { padding: 48px 0 24px !important; }
+    #ciore-quickview-v19-root .cq19-section { padding: 40px 0 !important; }
+    #ciore-quickview-v19-root .cq19-hero-globe-note {
+      font-size: 0.84rem !important;
+      padding: 0 8px;
+    }
+    #ciore-quickview-v19-root .cq19-globe-box { max-width: 300px; }
+    #ciore-quickview-v19-root .cq19-globe-controls {
+      width: 100%;
+      max-width: 360px;
+      border-radius: 24px;
+    }
+    #ciore-quickview-v19-root .cq19-meter-card { padding: 24px 20px; }
+    #ciore-quickview-v19-root .cq19-tablist-wrap { width: 100%; }
+    #ciore-quickview-v19-root .cq19-tablist {
       display: grid;
       grid-template-columns: repeat(2, 1fr);
       width: 100%;
-      border-radius: 22px;
+      border-radius: 28px;
       padding: 6px;
       gap: 6px;
     }
-    #ciore-quickview-v16-root .cq16-tab-btn {
+    #ciore-quickview-v19-root .cq19-tab-btn {
       width: 100%;
-      padding: 10px 12px;
+      min-height: 46px;
+      padding: 10px 10px;
       font-size: 0.84rem !important;
     }
-    #ciore-quickview-v16-root .cq16-faq-cats {
+    #ciore-quickview-v19-root .cq19-faq-cats {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
       width: 100%;
-      border-radius: 22px;
+      border-radius: 28px;
+      padding: 6px;
+      gap: 6px;
     }
-    #ciore-quickview-v16-root .cq16-faq-scroll { max-height: 340px; }
-    #ciore-quickview-v16-root .cq16-price-card { padding: 26px 22px; }
-    #ciore-quickview-v16-root .cq16-btn-row { flex-direction: column; }
-
+    #ciore-quickview-v19-root .cq19-faq-cat-btn {
+      width: 100%;
+      padding: 9px 10px;
+      font-size: 0.78rem !important;
+    }
+    #ciore-quickview-v19-root .cq19-faq-cat-btn[data-cat="all"] {
+      grid-column: 1 / -1;
+    }
+    #ciore-quickview-v19-root .cq19-faq-scroll { max-height: 340px; }
+    #ciore-quickview-v19-root .cq19-price-card { padding: 26px 22px; }
+    #ciore-quickview-v19-root .cq19-btn-row { flex-direction: column; }
   }
 
   /* 360px phone collision prevention for 1,000 minimum at 40% vs 2,500 goal */
   @media (max-width: 420px) {
-    #ciore-quickview-v16-root .cq16-min-tag {
+    #ciore-quickview-v19-root .cq19-min-tag {
       font-size: 0.64rem !important;
       padding: 0 3px;
     }
-    #ciore-quickview-v16-root .cq16-goal-tag {
+    #ciore-quickview-v19-root .cq19-goal-tag {
       font-size: 0.64rem !important;
       padding-left: 3px;
     }
   }
 </style>
 
-<main id="ciore-quickview-v16-root">
+<main id="ciore-quickview-v19-root">
 
   <!-- 01: HERO -->
-  <section id="cq16HeroTop" class="cq16-hero">
-    <div class="cq16-wrap">
-      <h1 class="cq16-hero-hed">Cioré Atelier: The Biothermic Edition</h1>
-      <p class="cq16-hero-sub">Could warmth help power a phone? Help us find out.</p>
+  <section id="cq19HeroTop" class="cq19-hero">
+    <div class="cq19-wrap">
+      <h1 class="cq19-hero-hed">Cioré Atelier: The Biothermic Edition</h1>
+      <p class="cq19-hero-sub">Could warmth help power a phone? Help us find out.</p>
+      <p class="cq19-hero-globe-note">Track our live seat counter below, and watch your country light up on the globe as soon as a seat is claimed.</p>
 
-      <div class="cq16-hero-stage">
+      <div class="cq19-hero-stage">
         <!-- Real 3D Country Globe -->
-        <div class="cq16-globe-col">
-          <div class="cq16-globe-box" id="cq16GlobeBox">
-            <div class="cq16-globe-tooltip" id="cq16GlobeTooltip">Globe</div>
+        <div class="cq19-globe-col">
+          <div class="cq19-globe-box" id="cq19GlobeBox">
+            <div class="cq19-globe-tooltip" id="cq19GlobeTooltip">Globe</div>
             <svg id="cbCountryGlobe" viewBox="0 0 440 440" aria-label="Interactive 3D globe showing claimed countries in Chartreuse"></svg>
           </div>
 
-          <div class="cq16-globe-controls" id="cq16RegionControls">
-            <button type="button" class="cq16-region-btn active" data-rot="95,-25">Americas</button>
-            <button type="button" class="cq16-region-btn" data-rot="-15,-20">Europe &amp; Africa</button>
-            <button type="button" class="cq16-region-btn" data-rot="-115,-18">Asia &amp; Pacific</button>
-            <button type="button" class="cq16-region-btn" id="cq16AutoSpinBtn" data-spin="on">Auto Spin: On</button>
+          <div class="cq19-globe-controls" id="cq19RegionControls">
+            <button type="button" class="cq19-region-btn active" data-rot="95,-25">Americas</button>
+            <button type="button" class="cq19-region-btn" data-rot="-15,-20">Europe &amp; Africa</button>
+            <button type="button" class="cq19-region-btn" data-rot="-115,-18">Asia &amp; Pacific</button>
+            <button type="button" class="cq19-region-btn" id="cq19AutoSpinBtn" data-spin="on">Auto Spin: On</button>
           </div>
 
-          <div class="cq16-legend-row">
-            <span class="cq16-legend-item"><span class="cq16-swatch-lit"></span>Claimed Country</span>
-            <span class="cq16-legend-item"><span class="cq16-swatch-unlit"></span>Open Country</span>
-            <span class="cq16-legend-item">Drag globe to turn</span>
+          <div class="cq19-legend-row">
+            <span class="cq19-legend-item"><span class="cq19-swatch-lit"></span>Claimed Country</span>
+            <span class="cq19-legend-item"><span class="cq19-swatch-unlit"></span>Open Country</span>
+            <span class="cq19-legend-item">Drag globe to turn</span>
           </div>
         </div>
 
         <!-- Live Seat Counter & Anonymous Country Feed -->
-        <div class="cq16-meter-card">
-          <p class="cq16-seat-big"><span id="cbLiveSeats">0</span> / 2,500</p>
-          <p class="cq16-seat-sub">Seats claimed across <strong id="cbLiveCountries" style="color:#111113;">0</strong> countries worldwide</p>
+        <div class="cq19-meter-card">
+          <p class="cq19-seat-big"><span id="cbLiveSeats">0</span> / 2,500</p>
+          <p class="cq19-seat-sub">Seats claimed across <strong id="cbLiveCountries" style="color:#111113;">0</strong> countries worldwide</p>
 
-          <div class="cq16-track-wrap">
-            <div class="cq16-bar-labels">
-              <span class="cq16-min-tag">1,000 minimum</span>
-              <span class="cq16-goal-tag">2,500 goal</span>
+          <div class="cq19-track-wrap">
+            <div class="cq19-bar-labels">
+              <span class="cq19-min-tag">1,000 minimum</span>
+              <span class="cq19-goal-tag">2,500 goal</span>
             </div>
-            <div class="cq16-track-area">
-              <div class="cq16-min-marker" title="1,000 seat minimum"></div>
-              <div class="cq16-track">
-                <div class="cq16-fill" id="cbGoalFill"></div>
+            <div class="cq19-track-area">
+              <div class="cq19-min-marker" title="1,000 seat minimum"></div>
+              <div class="cq19-track">
+                <div class="cq19-fill" id="cbGoalFill"></div>
               </div>
             </div>
           </div>
 
-          <div class="cq16-meter-stats">
+          <div class="cq19-meter-stats">
             <span id="cbSpotsLeft">2,500 seats remaining until goal</span>
             <span id="cbGoalPercent">0.0% of goal</span>
           </div>
 
-          <div class="cq16-feed-box">
-            <p class="cq16-feed-title">Recent Seats Claimed by Country</p>
-            <div class="cq16-feed-list" id="cbFeedList">
-              <div class="cq16-feed-empty">Be the first to claim a seat and light up your country.</div>
+          <div class="cq19-feed-box">
+            <p class="cq19-feed-title">Recent Seats Claimed by Country</p>
+            <div class="cq19-feed-list" id="cbFeedList">
+              <div class="cq19-feed-empty">Be the first to claim a seat and light up your country.</div>
             </div>
           </div>
 
-          <a href="#cbClaimSection" class="cq16-hero-btn">Claim Your Seat &amp; Light Up Your Country &#8594;</a>
+          <a href="#cbClaimSection" class="cq19-hero-btn">Claim Your Seat &amp; Light Up Your Country &#8594;</a>
         </div>
       </div>
     </div>
   </section>
 
   <!-- 02: FOUR TABS -->
-  <section class="cq16-tabs-section" aria-label="Cohort details">
-    <div class="cq16-wrap">
-      <div class="cq16-tablist-wrap">
-        <div class="cq16-tablist" role="tablist" aria-label="Page sections">
-          <button type="button" class="cq16-tab-btn" role="tab" id="cq16-tab-what" aria-selected="true" aria-controls="cq16-panel-what" tabindex="0">What This Is</button>
-          <button type="button" class="cq16-tab-btn" role="tab" id="cq16-tab-why" aria-selected="false" aria-controls="cq16-panel-why" tabindex="-1">Why</button>
-          <button type="button" class="cq16-tab-btn" role="tab" id="cq16-tab-kit" aria-selected="false" aria-controls="cq16-panel-kit" tabindex="-1">The Kit</button>
-          <button type="button" class="cq16-tab-btn" role="tab" id="cq16-tab-dates" aria-selected="false" aria-controls="cq16-panel-dates" tabindex="-1">Dates and Cost</button>
+  <section class="cq19-tabs-section" aria-label="Cohort details">
+    <div class="cq19-wrap">
+      <div class="cq19-tablist-wrap">
+        <div class="cq19-tablist" role="tablist" aria-label="Page sections">
+          <button type="button" class="cq19-tab-btn" role="tab" id="cq19-tab-what" aria-selected="true" aria-controls="cq19-panel-what" tabindex="0">What This Is</button>
+          <button type="button" class="cq19-tab-btn" role="tab" id="cq19-tab-why" aria-selected="false" aria-controls="cq19-panel-why" tabindex="-1">Why</button>
+          <button type="button" class="cq19-tab-btn" role="tab" id="cq19-tab-kit" aria-selected="false" aria-controls="cq19-panel-kit" tabindex="-1">The Kit</button>
+          <button type="button" class="cq19-tab-btn" role="tab" id="cq19-tab-dates" aria-selected="false" aria-controls="cq19-panel-dates" tabindex="-1">Dates and Cost</button>
         </div>
       </div>
 
       <!-- TAB 1: WHAT THIS IS -->
-      <div class="cq16-tabpanel active" role="tabpanel" id="cq16-panel-what" aria-labelledby="cq16-tab-what" tabindex="0">
-        <h2 class="cq16-tab-hed">How warmth from your hand could help charge a phone.</h2>
-        <p class="cq16-tab-lead">Cioré is designing a phone that still charges normally while topping up its battery with sunlight and with biothermic charging, which means charging from the warmth of your hand.</p>
+      <div class="cq19-tabpanel active" role="tabpanel" id="cq19-panel-what" aria-labelledby="cq19-tab-what" tabindex="0">
+        <h2 class="cq19-tab-hed">How warmth from your hand could help charge a phone.</h2>
+        <p class="cq19-tab-lead">Cioré is designing a phone that still charges normally while topping up its battery with sunlight and with biothermic charging, which means charging from the warmth of your hand.</p>
 
-        <div class="cq16-idea-grid">
-          <div class="cq16-idea-card">
-            <span class="cq16-step-pill"><span class="cq16-step-dot">1</span>The Gap</span>
+        <div class="cq19-idea-grid">
+          <div class="cq19-idea-card">
+            <span class="cq19-step-pill"><span class="cq19-step-dot">1</span>The Gap</span>
             <h3>Warm hand meets cooler air</h3>
             <p>Your hand is warmer than the air around your phone, and a small part inside turns that gap into a tiny bit of electricity. Cold air gives a big gap and more power, while warm air gives a small one.</p>
           </div>
 
-          <div class="cq16-idea-card">
-            <span class="cq16-step-pill"><span class="cq16-step-dot">2</span>Two Weeks</span>
+          <div class="cq19-idea-card">
+            <span class="cq19-step-pill"><span class="cq19-step-dot">2</span>Two Weeks</span>
             <h3>Carry the smart paper</h3>
             <p>Carry the smart paper near your phone for two weeks so that it records the air temperature around it. At the end of the two weeks, tap with a modern smartphone to send the readings to our team.</p>
           </div>
 
-          <div class="cq16-idea-card">
-            <span class="cq16-step-pill"><span class="cq16-step-dot">3</span>The Build</span>
+          <div class="cq19-idea-card">
+            <span class="cq19-step-pill"><span class="cq19-step-dot">3</span>The Build</span>
             <h3>Count the power hours</h3>
             <p>Our engineers combine your air readings with typical hand warmth to estimate the gap and count how many hours a day it is big enough to make power.</p>
           </div>
@@ -1529,99 +1619,99 @@
       </div>
 
       <!-- TAB 2: WHY -->
-      <div class="cq16-tabpanel" role="tabpanel" id="cq16-panel-why" aria-labelledby="cq16-tab-why" tabindex="0">
-        <h2 class="cq16-tab-hed">Funding the final stretch before phone preorders open.</h2>
-        <p class="cq16-tab-lead">We are only a few steps away from completing Cioré's physical hardware so we can move into manufacturing. With the successful completion of this cohort, our solar assisted charging system, the completion of our Lumé operating system, and our final hardware build all get funded.</p>
+      <div class="cq19-tabpanel" role="tabpanel" id="cq19-panel-why" aria-labelledby="cq19-tab-why" tabindex="0">
+        <h2 class="cq19-tab-hed">Funding the final stretch before phone preorders open.</h2>
+        <p class="cq19-tab-lead">We are only a few steps away from completing Cioré's physical hardware so we can move into manufacturing. With the successful completion of this cohort, our solar assisted charging system, the completion of our Lumé operating system, and our final hardware build all get funded.</p>
 
-        <h3 class="cq16-brings-hed">What your seat brings you</h3>
-        <div class="cq16-brings-grid">
-          <div class="cq16-brings-card">A guaranteed spot to buy ahead of anyone who did not claim a seat.</div>
-          <div class="cq16-brings-card">A custom hand marbled power bank made strictly for this cohort.</div>
-          <div class="cq16-brings-card">Your readings help guide what we build into the phone.</div>
+        <h3 class="cq19-brings-hed">What your seat brings you</h3>
+        <div class="cq19-brings-grid">
+          <div class="cq19-brings-card">A guaranteed spot to buy ahead of anyone who did not claim a seat.</div>
+          <div class="cq19-brings-card">A custom hand marbled power bank made strictly for this cohort.</div>
+          <div class="cq19-brings-card">Your readings help guide what we build into the phone.</div>
         </div>
       </div>
 
       <!-- TAB 3: THE KIT + CIRCULAR PARTNERS -->
-      <div class="cq16-tabpanel" role="tabpanel" id="cq16-panel-kit" aria-labelledby="cq16-tab-kit" tabindex="0">
-        <h2 class="cq16-tab-hed">Built with circular partners who believe in where we are going.</h2>
-        <p class="cq16-tab-lead">To help us reach our goal, two leaders in sustainable hardware teamed up with us to create a kit made strictly for this cohort.</p>
+      <div class="cq19-tabpanel" role="tabpanel" id="cq19-panel-kit" aria-labelledby="cq19-tab-kit" tabindex="0">
+        <h2 class="cq19-tab-hed">Built with circular partners who believe in where we are going.</h2>
+        <p class="cq19-tab-lead">To help us reach our goal, two leaders in sustainable hardware teamed up with us to create a kit made strictly for this cohort.</p>
 
-        <div class="cq16-kit-stack">
+        <div class="cq19-kit-stack">
           <!-- Card 01: Smart Sensor -->
-          <article class="cq16-kit-card">
-            <div class="cq16-kit-artifact">
+          <article class="cq19-kit-card">
+            <div class="cq19-kit-artifact">
               <img src="https://images.squarespace-cdn.com/content/682f59a12de6f2156dacf80c/877f4e47-3819-4214-a4ff-c407f2e55dc6/Tapp+x+Cior%C3%A9+Data+Logger+2.jpeg?content-type=image%2Fjpeg" alt="TAPP x Cioré Smart Paper Air Sensor" loading="lazy" />
             </div>
 
-            <div class="cq16-kit-copy">
-              <span class="cq16-kit-kicker">01 of 02 · Smart Sensor</span>
+            <div class="cq19-kit-copy">
+              <span class="cq19-kit-kicker">01 of 02 · Smart Sensor</span>
               <h3>Smart Sensor</h3>
               <p>This paper sensor is made from agricultural waste with a thin, lithium free printed battery. You carry it near your phone for two weeks to log surrounding air temperatures so our engineers can see how much power hand warmth can add.</p>
-              <div class="cq16-kit-chips">
-                <span class="cq16-kit-chip">Airline safe</span>
-                <span class="cq16-kit-chip">The only data it logs is air temperature</span>
-                <span class="cq16-kit-chip">You do not have to download anything or create an account to use it</span>
+              <div class="cq19-kit-chips">
+                <span class="cq19-kit-chip">Airline safe</span>
+                <span class="cq19-kit-chip">The only data it logs is air temperature</span>
+                <span class="cq19-kit-chip">You do not have to download anything or create an account to use it</span>
               </div>
             </div>
           </article>
 
           <!-- Card 02: Custom Power Bank -->
-          <article class="cq16-kit-card">
-            <div class="cq16-kit-artifact">
+          <article class="cq19-kit-card">
+            <div class="cq19-kit-artifact">
               <img src="https://images.squarespace-cdn.com/content/682f59a12de6f2156dacf80c/82bd3cf6-afa7-4c17-a726-745f6424f458/Gemini_Generated_Image_7c79fc7c79fc7c79.jpeg?content-type=image%2Fjpeg" alt="Exclusive Cioré x Gomi hand marbled power bank" loading="lazy" />
             </div>
 
-            <div class="cq16-kit-copy">
-              <span class="cq16-kit-kicker">02 of 02 · Custom Power Bank</span>
+            <div class="cq19-kit-copy">
+              <span class="cq19-kit-kicker">02 of 02 · Custom Power Bank</span>
               <h3>Exclusive Cioré x Gomi Power Bank</h3>
               <p>Designed strictly for this cohort to help us reach our funding goals, each hand marbled bank is made by hand in Brighton from recycled plastic waste and repurposed e bike and e car battery cells.</p>
-              <div class="cq16-kit-chips">
-                <span class="cq16-kit-chip">Repurposed EV &amp; E Bike Cells</span>
-                <span class="cq16-kit-chip">Charging Cable Included</span>
+              <div class="cq19-kit-chips">
+                <span class="cq19-kit-chip">Repurposed EV &amp; E Bike Cells</span>
+                <span class="cq19-kit-chip">Charging Cable Included</span>
               </div>
             </div>
           </article>
         </div>
 
         <!-- Circular Partners -->
-        <h3 class="cq16-makers-hed">The circular partners behind your kit.</h3>
-        <p class="cq16-makers-sub">Tap either team to see what they build and what they brought to this cohort.</p>
+        <h3 class="cq19-makers-hed">The circular partners behind your kit.</h3>
+        <p class="cq19-makers-sub">Tap either team to see what they build and what they brought to this cohort.</p>
 
-        <div class="cq16-makers-grid" id="cq16MakersGrid">
+        <div class="cq19-makers-grid" id="cq19MakersGrid">
           <!-- Gomi -->
-          <article class="cq16-maker-card" data-open="false">
-            <button type="button" class="cq16-maker-trigger" aria-expanded="false" aria-controls="cq16-maker-gomi" aria-label="Gomi, Brighton, United Kingdom">
-              <div class="cq16-maker-logo-box">
-                <span class="cq16-maker-wordmark--gomi">gomi</span>
+          <article class="cq19-maker-card" data-open="false">
+            <button type="button" class="cq19-maker-trigger" aria-expanded="false" aria-controls="cq19-maker-gomi" aria-label="Gomi, Brighton, United Kingdom">
+              <div class="cq19-maker-logo-box">
+                <span class="cq19-maker-wordmark--gomi">gomi</span>
               </div>
-              <div class="cq16-maker-bottom-row">
-                <span class="cq16-maker-loc">Brighton, United Kingdom</span>
-                <span class="cq16-maker-toggle" aria-hidden="true">+</span>
+              <div class="cq19-maker-bottom-row">
+                <span class="cq19-maker-loc">Brighton, United Kingdom</span>
+                <span class="cq19-maker-toggle" aria-hidden="true">+</span>
               </div>
             </button>
-            <div class="cq16-maker-body" id="cq16-maker-gomi">
-              <div class="cq16-maker-inner">
-                <p class="cq16-maker-desc">Gomi is a circular design studio in Brighton that takes non recyclable plastic waste and salvaged e bike battery cells and repurposes them by hand into everyday tech.</p>
-                <p class="cq16-maker-desc">Because every unit is built strictly from existing waste materials, Gomi calls owning one reverse pollution: using it removes waste that would have otherwise ended up in nature.</p>
+            <div class="cq19-maker-body" id="cq19-maker-gomi">
+              <div class="cq19-maker-inner">
+                <p class="cq19-maker-desc">Gomi is a circular design studio in Brighton that takes non recyclable plastic waste and salvaged e bike battery cells and repurposes them by hand into everyday tech.</p>
+                <p class="cq19-maker-desc">Because every unit is built strictly from existing waste materials, Gomi calls owning one reverse pollution: using it removes waste that would have otherwise ended up in nature.</p>
               </div>
             </div>
           </article>
 
           <!-- TAPP -->
-          <article class="cq16-maker-card" data-open="false">
-            <button type="button" class="cq16-maker-trigger" aria-expanded="false" aria-controls="cq16-maker-tapp" aria-label="TAPP, Netherlands">
-              <div class="cq16-maker-logo-box">
+          <article class="cq19-maker-card" data-open="false">
+            <button type="button" class="cq19-maker-trigger" aria-expanded="false" aria-controls="cq19-maker-tapp" aria-label="TAPP, Netherlands">
+              <div class="cq19-maker-logo-box">
                 <img src="https://images.squarespace-cdn.com/content/682f59a12de6f2156dacf80c/4a722495-bdb7-48aa-b202-b58585f97b85/Tapp+Logo.jpeg?content-type=image%2Fjpeg" alt="TAPP logo" loading="lazy" />
               </div>
-              <div class="cq16-maker-bottom-row">
-                <span class="cq16-maker-loc">Netherlands</span>
-                <span class="cq16-maker-toggle" aria-hidden="true">+</span>
+              <div class="cq19-maker-bottom-row">
+                <span class="cq19-maker-loc">Netherlands</span>
+                <span class="cq19-maker-toggle" aria-hidden="true">+</span>
               </div>
             </button>
-            <div class="cq16-maker-body" id="cq16-maker-tapp">
-              <div class="cq16-maker-inner">
-                <p class="cq16-maker-desc">TAPP is a sustainable technology company in the Netherlands that builds smart paper labels from agricultural waste with a thin, lithium free printed battery.</p>
-                <p class="cq16-maker-desc">Their paper sensors replace conventional single use plastic data loggers, producing up to 90 percent less e waste, according to TAPP, while reading from any modern smartphone with a simple tap.</p>
+            <div class="cq19-maker-body" id="cq19-maker-tapp">
+              <div class="cq19-maker-inner">
+                <p class="cq19-maker-desc">TAPP is a sustainable technology company in the Netherlands that builds smart paper labels from agricultural waste with a thin, lithium free printed battery.</p>
+                <p class="cq19-maker-desc">Their paper sensors replace conventional single use plastic data loggers, producing up to 90 percent less e waste, according to TAPP, while reading from any modern smartphone with a simple tap.</p>
               </div>
             </div>
           </article>
@@ -1629,40 +1719,40 @@
       </div>
 
       <!-- TAB 4: DATES AND COST -->
-      <div class="cq16-tabpanel" role="tabpanel" id="cq16-panel-dates" aria-labelledby="cq16-tab-dates" tabindex="0">
-        <div class="cq16-dc-stack">
-          <div class="cq16-price-card">
+      <div class="cq19-tabpanel" role="tabpanel" id="cq19-panel-dates" aria-labelledby="cq19-tab-dates" tabindex="0">
+        <div class="cq19-dc-stack">
+          <div class="cq19-price-card">
             <div>
-              <p class="cq16-eyebrow">Complete Kit</p>
-              <div class="cq16-price-row">
-                <p class="cq16-price-big">$129 plus shipping</p>
-                <button type="button" class="cq16-info-btn" id="cq16PriceInfoBtn" aria-expanded="false" aria-controls="cq16PricePopover" aria-label="Billing and shipping details">i</button>
+              <p class="cq19-eyebrow">Complete Kit</p>
+              <div class="cq19-price-row">
+                <p class="cq19-price-big">$129 plus shipping</p>
+                <button type="button" class="cq19-info-btn" id="cq19PriceInfoBtn" aria-expanded="false" aria-controls="cq19PricePopover" aria-label="Billing and shipping details">i</button>
               </div>
-              <p class="cq16-price-includes">Includes the smart sensor and the Gomi power bank with a charging cable.</p>
+              <p class="cq19-price-includes">Includes the smart sensor and the Gomi power bank with a charging cable.</p>
             </div>
-            <span class="cq16-price-tag">Nothing due today</span>
+            <span class="cq19-price-tag">Nothing due today</span>
 
-            <div class="cq16-info-popover" id="cq16PricePopover" role="region" aria-label="Billing and shipping details">
+            <div class="cq19-info-popover" id="cq19PricePopover" role="region" aria-label="Billing and shipping details">
               Paid only if the 1,000 seat minimum is reached and you place your order during the order window. Shipping is calculated at checkout based on your country and is not included in $129. We ship worldwide except to Afghanistan, Bhutan, Cuba, Haiti, Iran, Kiribati, North Korea, Seychelles, South Sudan, Sudan, Syria, Turkmenistan, Yemen, and the Crimea, Donetsk, and Luhansk regions of Ukraine.
             </div>
           </div>
 
-          <div class="cq16-dates-grid">
-            <div class="cq16-date-card">
-              <p class="cq16-date-stat">December 10</p>
-              <p class="cq16-date-title">Free seat claims open with no end date</p>
+          <div class="cq19-dates-grid">
+            <div class="cq19-date-card">
+              <p class="cq19-date-stat">December 10</p>
+              <p class="cq19-date-title">Free seat claims open with no end date</p>
             </div>
-            <div class="cq16-date-card">
-              <p class="cq16-date-stat">January 10</p>
-              <p class="cq16-date-title">Minimum confirmed and order email sent to the whole waitlist, with priority for claimed seats</p>
+            <div class="cq19-date-card">
+              <p class="cq19-date-stat">January 10</p>
+              <p class="cq19-date-title">Minimum confirmed and order email sent to the whole waitlist, with priority for claimed seats</p>
             </div>
-            <div class="cq16-date-card">
-              <p class="cq16-date-stat">January 22</p>
-              <p class="cq16-date-title">Order window closes at 11:59 PM Central Time</p>
+            <div class="cq19-date-card">
+              <p class="cq19-date-stat">January 22</p>
+              <p class="cq19-date-title">Order window closes at 11:59 PM Central Time</p>
             </div>
-            <div class="cq16-date-card">
-              <p class="cq16-date-stat">February 2027</p>
-              <p class="cq16-date-title">Kits ship in waves</p>
+            <div class="cq19-date-card">
+              <p class="cq19-date-stat">February 2027</p>
+              <p class="cq19-date-title">Kits ship in waves</p>
             </div>
           </div>
         </div>
@@ -1670,26 +1760,26 @@
     </div>
   </section>
 
-  <!-- 03: CLAIM FORM (NO PII IN REPO, HONEYPOT + VALIDATION + GOOGLE SHEETS SYNC) -->
-  <section id="cbClaimSection" class="cq16-section">
-    <div class="cq16-wrap">
-      <div class="cq16-form-card">
-        <p class="cq16-eyebrow">Global Registry</p>
+  <!-- 03: CLAIM FORM -->
+  <section id="cbClaimSection" class="cq19-section">
+    <div class="cq19-wrap">
+      <div class="cq19-form-card">
+        <p class="cq19-eyebrow">Global Registry</p>
         <h2>Claim your seat.</h2>
 
         <form id="cbSeatForm" novalidate>
           <!-- Honeypot anti-bot field -->
-          <div class="cq16-hp-wrap" aria-hidden="true">
+          <div class="cq19-hp-wrap" aria-hidden="true">
             <label for="cbWebsite">Website</label>
             <input type="text" id="cbWebsite" name="website" tabindex="-1" autocomplete="off" />
           </div>
 
-          <div class="cq16-field">
+          <div class="cq19-field">
             <label for="cbEmail">Waitlist Email</label>
             <input type="email" id="cbEmail" name="email" placeholder="you@example.com" maxlength="160" autocomplete="email" required />
           </div>
 
-          <div class="cq16-field">
+          <div class="cq19-field">
             <label for="cbCountry">Country</label>
             <select id="cbCountry" name="country" required>
               <option value="" disabled selected>Select your country</option>
@@ -1720,315 +1810,315 @@
             </select>
           </div>
 
-          <div class="cq16-field">
+          <div class="cq19-field">
             <label for="cbNote">Question or Hype Note (Optional)</label>
-            <p class="cq16-field-hint">Got a question not covered in our Frequently Asked Questions? Drop it below, just peek through the page and FAQ first in case it is already answered. Or simply tell us how excited you are for this cohort!</p>
+            <p class="cq19-field-hint">Got a question not covered in our Frequently Asked Questions? Drop it below, just peek through the page and FAQ first in case it is already answered. Or simply tell us how excited you are for this cohort!</p>
             <textarea id="cbNote" name="note" rows="3" maxlength="600" placeholder="Ask our team something new, or share what excites you most..."></textarea>
           </div>
 
-          <p class="cq16-form-error" id="cq16FormError" role="alert"></p>
+          <p class="cq19-form-error" id="cq19FormError" role="alert"></p>
 
-          <div class="cq16-btn-row">
-            <button type="submit" class="cq16-submit" id="cq16SubmitBtn">Claim Seat &amp; Light Up Country</button>
+          <div class="cq19-btn-row">
+            <button type="submit" class="cq19-submit" id="cq19SubmitBtn">Claim Seat &amp; Light Up Country</button>
           </div>
-          <p class="cq16-claim-note">Free to claim. Not a phone preorder. <a href="#cbFaqSection" id="cbDataFaqLink">See how your data is handled</a>.</p>
+          <p class="cq19-claim-note">Free to claim. Not a phone preorder. <a href="#cbFaqSection" id="cbDataFaqLink">See how your data is handled</a>.</p>
         </form>
 
-        <div class="cq16-loading-box" id="cbLoadingPanel" aria-live="polite">
-          <div class="cq16-spinner" aria-hidden="true"></div>
-          <p class="cq16-loading-text">Claiming your seat...</p>
+        <div class="cq19-loading-box" id="cbLoadingPanel" aria-live="polite">
+          <div class="cq19-spinner" aria-hidden="true"></div>
+          <p class="cq19-loading-text">Claiming your seat...</p>
         </div>
 
-        <div class="cq16-confirm" id="cbConfirmPanel" aria-live="polite">
-          <div class="cq16-confirm-badge">
-            <span class="cq16-confirm-check" aria-hidden="true">&#10003;</span>
+        <div class="cq19-confirm" id="cbConfirmPanel" aria-live="polite">
+          <div class="cq19-confirm-badge">
+            <span class="cq19-confirm-check" aria-hidden="true">&#10003;</span>
             <span>Seat Accepted</span>
           </div>
           <h3 id="cbConfirmTitle">Thank you for claiming your seat.</h3>
           <p id="cbConfirmMsg">Your submission is recorded and your country is now lit up on the globe above. Keep an eye out for your email on January 10.</p>
-          <div class="cq16-confirm-actions">
-            <button type="button" class="cq16-globe-jump-btn" id="cbViewGlobeBtn">See Your Country on the Globe &#8593;</button>
+          <div class="cq19-confirm-actions">
+            <button type="button" class="cq19-globe-jump-btn" id="cbViewGlobeBtn">See Your Country on the Globe &#8593;</button>
           </div>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- 04: FREQUENTLY ASKED QUESTIONS (TOPIC PILLS + COMPACT SCROLLABLE BOX, ALL CLOSED BY DEFAULT) -->
-  <section id="cbFaqSection" class="cq16-section">
-    <div class="cq16-wrap">
-      <div class="cq16-faq-header">
-        <p class="cq16-eyebrow">Frequently Asked Questions</p>
-        <h2 class="cq16-sec-hed">Tap any question to see the answer.</h2>
-        <p class="cq16-sec-lead">Filter by topic or scroll the list below. Every answer opens right inside the card.</p>
+  <!-- 04: FREQUENTLY ASKED QUESTIONS -->
+  <section id="cbFaqSection" class="cq19-section">
+    <div class="cq19-wrap">
+      <div class="cq19-faq-header">
+        <p class="cq19-eyebrow">Frequently Asked Questions</p>
+        <h2 class="cq19-sec-hed">Tap any question to see the answer.</h2>
+        <p class="cq19-sec-lead">Filter by topic or scroll the list below. Every answer opens right inside the card.</p>
       </div>
 
-      <div class="cq16-faq-cats-wrap">
-        <div class="cq16-faq-cats" id="cq16FaqCats" role="group" aria-label="Filter questions by topic">
-            <button type="button" class="cq16-faq-cat-btn active" data-cat="all">All (21)</button>
-            <button type="button" class="cq16-faq-cat-btn" data-cat="basics">Basics (8)</button>
-            <button type="button" class="cq16-faq-cat-btn" data-cat="money">Money and Dates (5)</button>
-            <button type="button" class="cq16-faq-cat-btn" data-cat="sensor">Smart Paper and Data (7)</button>
-            <button type="button" class="cq16-faq-cat-btn" data-cat="powerbank">Power Bank (1)</button>
+      <div class="cq19-faq-cats-wrap">
+        <div class="cq19-faq-cats" id="cq19FaqCats" role="group" aria-label="Filter questions by topic">
+            <button type="button" class="cq19-faq-cat-btn active" data-cat="all">All (21)</button>
+            <button type="button" class="cq19-faq-cat-btn" data-cat="basics">Basics (8)</button>
+            <button type="button" class="cq19-faq-cat-btn" data-cat="money">Money and Dates (5)</button>
+            <button type="button" class="cq19-faq-cat-btn" data-cat="sensor">Smart Paper and Data (7)</button>
+            <button type="button" class="cq19-faq-cat-btn" data-cat="powerbank">Power Bank (1)</button>
         </div>
       </div>
 
-      <div class="cq16-faq-box">
-        <div class="cq16-faq-scroll" id="cq16FaqList">
-          <article class="cq16-faq-item" id="cq16-faq-item-0" data-cat="basics" data-open="false">
-            <button type="button" class="cq16-faq-trigger" aria-expanded="false" aria-controls="cq16-faq-body-0">
-              <span class="cq16-faq-q">What do waitlist, cohort, seat and kit mean?</span>
-              <span class="cq16-faq-plus" aria-hidden="true">+</span>
+      <div class="cq19-faq-box">
+        <div class="cq19-faq-scroll" id="cq19FaqList">
+          <article class="cq19-faq-item" id="cq19-faq-item-0" data-cat="basics" data-open="false">
+            <button type="button" class="cq19-faq-trigger" aria-expanded="false" aria-controls="cq19-faq-body-0">
+              <span class="cq19-faq-q">What do waitlist, cohort, seat and kit mean?</span>
+              <span class="cq19-faq-plus" aria-hidden="true">+</span>
             </button>
-            <div class="cq16-faq-body" id="cq16-faq-body-0">
-              <div class="cq16-faq-answer-card">
-                <span class="cq16-qa-kicker">Question 01 of 21</span>
+            <div class="cq19-faq-body" id="cq19-faq-body-0">
+              <div class="cq19-faq-answer-card">
+                <span class="cq19-qa-kicker">Question 01 of 21</span>
                 <p>Waitlist is everyone who signed up for Cioré updates. Cohort is this limited group. Seat is your place in line to buy one kit. Kit is what you receive. Biothermic charging means charging from the warmth of your hand.</p>
               </div>
             </div>
           </article>
-          <article class="cq16-faq-item" id="cq16-faq-item-1" data-cat="basics" data-open="false">
-            <button type="button" class="cq16-faq-trigger" aria-expanded="false" aria-controls="cq16-faq-body-1">
-              <span class="cq16-faq-q">How does recording the air around me help you build a phone powered by hand warmth?</span>
-              <span class="cq16-faq-plus" aria-hidden="true">+</span>
+          <article class="cq19-faq-item" id="cq19-faq-item-1" data-cat="basics" data-open="false">
+            <button type="button" class="cq19-faq-trigger" aria-expanded="false" aria-controls="cq19-faq-body-1">
+              <span class="cq19-faq-q">How does recording the air around me help you build a phone powered by hand warmth?</span>
+              <span class="cq19-faq-plus" aria-hidden="true">+</span>
             </button>
-            <div class="cq16-faq-body" id="cq16-faq-body-1">
-              <div class="cq16-faq-answer-card">
-                <span class="cq16-qa-kicker">Question 02 of 21</span>
+            <div class="cq19-faq-body" id="cq19-faq-body-1">
+              <div class="cq19-faq-answer-card">
+                <span class="cq19-qa-kicker">Question 02 of 21</span>
                 <p>The label records the air temperature around it. Our engineers combine those air readings with typical hand warmth to estimate the gap between them, then count how many hours a day that gap is big enough to make power. We are designing the phone to still charge normally, warmth is expected to add a small top up, and this cohort helps us learn how small.</p>
               </div>
             </div>
           </article>
-          <article class="cq16-faq-item" id="cq16-faq-item-2" data-cat="money" data-open="false">
-            <button type="button" class="cq16-faq-trigger" aria-expanded="false" aria-controls="cq16-faq-body-2">
-              <span class="cq16-faq-q">Is this a phone preorder?</span>
-              <span class="cq16-faq-plus" aria-hidden="true">+</span>
+          <article class="cq19-faq-item" id="cq19-faq-item-2" data-cat="money" data-open="false">
+            <button type="button" class="cq19-faq-trigger" aria-expanded="false" aria-controls="cq19-faq-body-2">
+              <span class="cq19-faq-q">Is this a phone preorder?</span>
+              <span class="cq19-faq-plus" aria-hidden="true">+</span>
             </button>
-            <div class="cq16-faq-body" id="cq16-faq-body-2">
-              <div class="cq16-faq-answer-card">
-                <span class="cq16-qa-kicker">Question 03 of 21</span>
+            <div class="cq19-faq-body" id="cq19-faq-body-2">
+              <div class="cq19-faq-answer-card">
+                <span class="cq19-qa-kicker">Question 03 of 21</span>
                 <p>No. Claiming a seat is free, the kit is purchased during the January order window if the cohort goes ahead, and phone preorders are separate and come later.</p>
               </div>
             </div>
           </article>
-          <article class="cq16-faq-item" id="cq16-faq-item-3" data-cat="money" data-open="false">
-            <button type="button" class="cq16-faq-trigger" aria-expanded="false" aria-controls="cq16-faq-body-3">
-              <span class="cq16-faq-q">Do you ship worldwide, and how much is shipping?</span>
-              <span class="cq16-faq-plus" aria-hidden="true">+</span>
+          <article class="cq19-faq-item" id="cq19-faq-item-3" data-cat="money" data-open="false">
+            <button type="button" class="cq19-faq-trigger" aria-expanded="false" aria-controls="cq19-faq-body-3">
+              <span class="cq19-faq-q">Do you ship worldwide, and how much is shipping?</span>
+              <span class="cq19-faq-plus" aria-hidden="true">+</span>
             </button>
-            <div class="cq16-faq-body" id="cq16-faq-body-3">
-              <div class="cq16-faq-answer-card">
-                <span class="cq16-qa-kicker">Question 04 of 21</span>
+            <div class="cq19-faq-body" id="cq19-faq-body-3">
+              <div class="cq19-faq-answer-card">
+                <span class="cq19-qa-kicker">Question 04 of 21</span>
                 <p>No, this is not limited to the United States. We ship worldwide except to Afghanistan, Bhutan, Cuba, Haiti, Iran, Kiribati, North Korea, Seychelles, South Sudan, Sudan, Syria, Turkmenistan, Yemen, and the Crimea, Donetsk, and Luhansk regions of Ukraine. Shipping is calculated at checkout based on your country and is not included in $129.</p>
               </div>
             </div>
           </article>
-          <article class="cq16-faq-item" id="cq16-faq-item-4" data-cat="sensor" data-open="false">
-            <button type="button" class="cq16-faq-trigger" aria-expanded="false" aria-controls="cq16-faq-body-4">
-              <span class="cq16-faq-q">What exact things does this paper label record, and what does it leave out?</span>
-              <span class="cq16-faq-plus" aria-hidden="true">+</span>
+          <article class="cq19-faq-item" id="cq19-faq-item-4" data-cat="sensor" data-open="false">
+            <button type="button" class="cq19-faq-trigger" aria-expanded="false" aria-controls="cq19-faq-body-4">
+              <span class="cq19-faq-q">What exact things does this paper label record, and what does it leave out?</span>
+              <span class="cq19-faq-plus" aria-hidden="true">+</span>
             </button>
-            <div class="cq16-faq-body" id="cq16-faq-body-4">
-              <div class="cq16-faq-answer-card">
-                <span class="cq16-qa-kicker">Question 05 of 21</span>
+            <div class="cq19-faq-body" id="cq19-faq-body-4">
+              <div class="cq19-faq-answer-card">
+                <span class="cq19-qa-kicker">Question 05 of 21</span>
                 <p>8,452 readings is the maximum the label can hold. For this cohort, it records about 1,344 air temperature readings in 14 days, one every 15 minutes, between minus 12 and 50 degrees Celsius (10 to 122 Fahrenheit). It records air temperature only, never location.</p>
               </div>
             </div>
           </article>
-          <article class="cq16-faq-item" id="cq16-faq-item-5" data-cat="sensor" data-open="false">
-            <button type="button" class="cq16-faq-trigger" aria-expanded="false" aria-controls="cq16-faq-body-5">
-              <span class="cq16-faq-q">Where do I carry the label and what size is it?</span>
-              <span class="cq16-faq-plus" aria-hidden="true">+</span>
+          <article class="cq19-faq-item" id="cq19-faq-item-5" data-cat="sensor" data-open="false">
+            <button type="button" class="cq19-faq-trigger" aria-expanded="false" aria-controls="cq19-faq-body-5">
+              <span class="cq19-faq-q">Where do I carry the label and what size is it?</span>
+              <span class="cq19-faq-plus" aria-hidden="true">+</span>
             </button>
-            <div class="cq16-faq-body" id="cq16-faq-body-5">
-              <div class="cq16-faq-answer-card">
-                <span class="cq16-qa-kicker">Question 06 of 21</span>
+            <div class="cq19-faq-body" id="cq19-faq-body-5">
+              <div class="cq19-faq-answer-card">
+                <span class="cq19-qa-kicker">Question 06 of 21</span>
                 <p>The label is about 100 mm by 210 mm (about 4 by 8 inches) and 2 mm thick. Carry it near your phone, such as in a bag, a coat pocket, or on a desk, and keep it with you through the day for 14 days so it records the air temperature around it.</p>
               </div>
             </div>
           </article>
-          <article class="cq16-faq-item" id="cq16-faq-item-6" data-cat="sensor" data-open="false">
-            <button type="button" class="cq16-faq-trigger" aria-expanded="false" aria-controls="cq16-faq-body-6">
-              <span class="cq16-faq-q">What phones work with it?</span>
-              <span class="cq16-faq-plus" aria-hidden="true">+</span>
+          <article class="cq19-faq-item" id="cq19-faq-item-6" data-cat="sensor" data-open="false">
+            <button type="button" class="cq19-faq-trigger" aria-expanded="false" aria-controls="cq19-faq-body-6">
+              <span class="cq19-faq-q">What phones work with it?</span>
+              <span class="cq19-faq-plus" aria-hidden="true">+</span>
             </button>
-            <div class="cq16-faq-body" id="cq16-faq-body-6">
-              <div class="cq16-faq-answer-card">
-                <span class="cq16-qa-kicker">Question 07 of 21</span>
+            <div class="cq19-faq-body" id="cq19-faq-body-6">
+              <div class="cq19-faq-answer-card">
+                <span class="cq19-qa-kicker">Question 07 of 21</span>
                 <p>The TAPP paper label reads from any modern smartphone with a tap, according to TAPP, using the phone's NFC, with no app or account needed.</p>
               </div>
             </div>
           </article>
-          <article class="cq16-faq-item" id="cq16-faq-item-7" data-cat="sensor" data-open="false">
-            <button type="button" class="cq16-faq-trigger" aria-expanded="false" aria-controls="cq16-faq-body-7">
-              <span class="cq16-faq-q">What temperatures can it handle?</span>
-              <span class="cq16-faq-plus" aria-hidden="true">+</span>
+          <article class="cq19-faq-item" id="cq19-faq-item-7" data-cat="sensor" data-open="false">
+            <button type="button" class="cq19-faq-trigger" aria-expanded="false" aria-controls="cq19-faq-body-7">
+              <span class="cq19-faq-q">What temperatures can it handle?</span>
+              <span class="cq19-faq-plus" aria-hidden="true">+</span>
             </button>
-            <div class="cq16-faq-body" id="cq16-faq-body-7">
-              <div class="cq16-faq-answer-card">
-                <span class="cq16-qa-kicker">Question 08 of 21</span>
+            <div class="cq19-faq-body" id="cq19-faq-body-7">
+              <div class="cq19-faq-answer-card">
+                <span class="cq19-qa-kicker">Question 08 of 21</span>
                 <p>Its measuring range is minus 12 to 50 degrees Celsius (10 to 122 Fahrenheit).</p>
               </div>
             </div>
           </article>
-          <article class="cq16-faq-item" id="cq16-faq-item-8" data-cat="sensor" data-open="false">
-            <button type="button" class="cq16-faq-trigger" aria-expanded="false" aria-controls="cq16-faq-body-8">
-              <span class="cq16-faq-q">Can I take the label on a plane?</span>
-              <span class="cq16-faq-plus" aria-hidden="true">+</span>
+          <article class="cq19-faq-item" id="cq19-faq-item-8" data-cat="sensor" data-open="false">
+            <button type="button" class="cq19-faq-trigger" aria-expanded="false" aria-controls="cq19-faq-body-8">
+              <span class="cq19-faq-q">Can I take the label on a plane?</span>
+              <span class="cq19-faq-plus" aria-hidden="true">+</span>
             </button>
-            <div class="cq16-faq-body" id="cq16-faq-body-8">
-              <div class="cq16-faq-answer-card">
-                <span class="cq16-qa-kicker">Question 09 of 21</span>
+            <div class="cq19-faq-body" id="cq19-faq-body-8">
+              <div class="cq19-faq-answer-card">
+                <span class="cq19-qa-kicker">Question 09 of 21</span>
                 <p>TAPP describes the label as airline safe, as it is made with a thin, lithium free printed battery.</p>
               </div>
             </div>
           </article>
-          <article class="cq16-faq-item" id="cq16-faq-item-9" data-cat="basics" data-open="false">
-            <button type="button" class="cq16-faq-trigger" aria-expanded="false" aria-controls="cq16-faq-body-9">
-              <span class="cq16-faq-q">Is this actually going to help, or is it just a test with no impact?</span>
-              <span class="cq16-faq-plus" aria-hidden="true">+</span>
+          <article class="cq19-faq-item" id="cq19-faq-item-9" data-cat="basics" data-open="false">
+            <button type="button" class="cq19-faq-trigger" aria-expanded="false" aria-controls="cq19-faq-body-9">
+              <span class="cq19-faq-q">Is this actually going to help, or is it just a test with no impact?</span>
+              <span class="cq19-faq-plus" aria-hidden="true">+</span>
             </button>
-            <div class="cq16-faq-body" id="cq16-faq-body-9">
-              <div class="cq16-faq-answer-card">
-                <span class="cq16-qa-kicker">Question 10 of 21</span>
+            <div class="cq19-faq-body" id="cq19-faq-body-9">
+              <div class="cq19-faq-answer-card">
+                <span class="cq19-qa-kicker">Question 10 of 21</span>
                 <p>It directly guides what we build into the phone. If we guess wrong about daily air temperatures, we could build a hand warmth part that is too weak to matter or make the phone thicker than it needs to be. Air readings from everyday schedules show us the gap between the hand and the air, and how many hours a day that gap is big enough to make power.</p>
               </div>
             </div>
           </article>
-          <article class="cq16-faq-item" id="cq16-faq-item-10" data-cat="basics" data-open="false">
-            <button type="button" class="cq16-faq-trigger" aria-expanded="false" aria-controls="cq16-faq-body-10">
-              <span class="cq16-faq-q">How can engineers use air temperatures to design a phone?</span>
-              <span class="cq16-faq-plus" aria-hidden="true">+</span>
+          <article class="cq19-faq-item" id="cq19-faq-item-10" data-cat="basics" data-open="false">
+            <button type="button" class="cq19-faq-trigger" aria-expanded="false" aria-controls="cq19-faq-body-10">
+              <span class="cq19-faq-q">How can engineers use air temperatures to design a phone?</span>
+              <span class="cq19-faq-plus" aria-hidden="true">+</span>
             </button>
-            <div class="cq16-faq-body" id="cq16-faq-body-10">
-              <div class="cq16-faq-answer-card">
-                <span class="cq16-qa-kicker">Question 11 of 21</span>
+            <div class="cq19-faq-body" id="cq19-faq-body-10">
+              <div class="cq19-faq-answer-card">
+                <span class="cq19-qa-kicker">Question 11 of 21</span>
                 <p>First, the label records the air temperature around your phone over 14 days. Next, our engineers combine those air readings with typical hand warmth to estimate the gap between them. Then they count how many hours a day that gap is big enough to make power, so they know how much top up energy hand warmth can add. We are designing the phone to still charge normally, and warmth is expected to add a small top up.</p>
               </div>
             </div>
           </article>
-          <article class="cq16-faq-item" id="cq16-faq-item-11" data-cat="basics" data-open="false">
-            <button type="button" class="cq16-faq-trigger" aria-expanded="false" aria-controls="cq16-faq-body-11">
-              <span class="cq16-faq-q">Why not just test with your own team instead of running a whole cohort?</span>
-              <span class="cq16-faq-plus" aria-hidden="true">+</span>
+          <article class="cq19-faq-item" id="cq19-faq-item-11" data-cat="basics" data-open="false">
+            <button type="button" class="cq19-faq-trigger" aria-expanded="false" aria-controls="cq19-faq-body-11">
+              <span class="cq19-faq-q">Why not just test with your own team instead of running a whole cohort?</span>
+              <span class="cq19-faq-plus" aria-hidden="true">+</span>
             </button>
-            <div class="cq16-faq-body" id="cq16-faq-body-11">
-              <div class="cq16-faq-answer-card">
-                <span class="cq16-qa-kicker">Question 12 of 21</span>
+            <div class="cq19-faq-body" id="cq19-faq-body-11">
+              <div class="cq19-faq-answer-card">
+                <span class="cq19-qa-kicker">Question 12 of 21</span>
                 <p>A small group only covers a handful of routines and climates. Gathering data across different countries, regions, and daily schedules lets us take a global average instead of building a phone around a few narrow habits.</p>
               </div>
             </div>
           </article>
-          <article class="cq16-faq-item" id="cq16-faq-item-12" data-cat="sensor" data-open="false">
-            <button type="button" class="cq16-faq-trigger" aria-expanded="false" aria-controls="cq16-faq-body-12">
-              <span class="cq16-faq-q">Who sees my readings and how is my data handled?</span>
-              <span class="cq16-faq-plus" aria-hidden="true">+</span>
+          <article class="cq19-faq-item" id="cq19-faq-item-12" data-cat="sensor" data-open="false">
+            <button type="button" class="cq19-faq-trigger" aria-expanded="false" aria-controls="cq19-faq-body-12">
+              <span class="cq19-faq-q">Who sees my readings and how is my data handled?</span>
+              <span class="cq19-faq-plus" aria-hidden="true">+</span>
             </button>
-            <div class="cq16-faq-body" id="cq16-faq-body-12">
-              <div class="cq16-faq-answer-card">
-                <span class="cq16-qa-kicker">Question 13 of 21</span>
+            <div class="cq19-faq-body" id="cq19-faq-body-12">
+              <div class="cq19-faq-answer-card">
+                <span class="cq19-qa-kicker">Question 13 of 21</span>
                 <p>Each label has an ID. When tapped, the readings go up through TAPP's system, connected to the ID. Engineers see only the ID and the readings, grouped by region, and cannot see where any one person is. A small number of Cioré team members match each ID to the waitlist email and the city and state people gave us, only to group readings by region. Engineers never receive email addresses, and the label records air temperature only and never location.</p>
               </div>
             </div>
           </article>
-          <article class="cq16-faq-item" id="cq16-faq-item-13" data-cat="basics" data-open="false">
-            <button type="button" class="cq16-faq-trigger" aria-expanded="false" aria-controls="cq16-faq-body-13">
-              <span class="cq16-faq-q">Why do I have to be on the waitlist to join this cohort?</span>
-              <span class="cq16-faq-plus" aria-hidden="true">+</span>
+          <article class="cq19-faq-item" id="cq19-faq-item-13" data-cat="basics" data-open="false">
+            <button type="button" class="cq19-faq-trigger" aria-expanded="false" aria-controls="cq19-faq-body-13">
+              <span class="cq19-faq-q">Why do I have to be on the waitlist to join this cohort?</span>
+              <span class="cq19-faq-plus" aria-hidden="true">+</span>
             </button>
-            <div class="cq16-faq-body" id="cq16-faq-body-13">
-              <div class="cq16-faq-answer-card">
-                <span class="cq16-qa-kicker">Question 14 of 21</span>
+            <div class="cq19-faq-body" id="cq19-faq-body-13">
+              <div class="cq19-faq-answer-card">
+                <span class="cq19-qa-kicker">Question 14 of 21</span>
                 <p>This cohort is limited to our waitlist supporters. Joining the waitlist is how you show interest and let us know you are standing with us, so we can hold seats for the people backing this cohort.</p>
               </div>
             </div>
           </article>
-          <article class="cq16-faq-item" id="cq16-faq-item-14" data-cat="basics" data-open="false">
-            <button type="button" class="cq16-faq-trigger" aria-expanded="false" aria-controls="cq16-faq-body-14">
-              <span class="cq16-faq-q">What do I gain that someone who skips this cohort misses?</span>
-              <span class="cq16-faq-plus" aria-hidden="true">+</span>
+          <article class="cq19-faq-item" id="cq19-faq-item-14" data-cat="basics" data-open="false">
+            <button type="button" class="cq19-faq-trigger" aria-expanded="false" aria-controls="cq19-faq-body-14">
+              <span class="cq19-faq-q">What do I gain that someone who skips this cohort misses?</span>
+              <span class="cq19-faq-plus" aria-hidden="true">+</span>
             </button>
-            <div class="cq16-faq-body" id="cq16-faq-body-14">
-              <div class="cq16-faq-answer-card">
-                <span class="cq16-qa-kicker">Question 15 of 21</span>
+            <div class="cq19-faq-body" id="cq19-faq-body-14">
+              <div class="cq19-faq-answer-card">
+                <span class="cq19-qa-kicker">Question 15 of 21</span>
                 <p>By joining this cohort, you directly help fund our solar assisted charging system, Lumé operating system, and final hardware build, while contributing air temperature readings that shape how we size the hand warmth hardware.</p>
               </div>
             </div>
           </article>
-          <article class="cq16-faq-item" id="cq16-faq-item-15" data-cat="money" data-open="false">
-            <button type="button" class="cq16-faq-trigger" aria-expanded="false" aria-controls="cq16-faq-body-15">
-              <span class="cq16-faq-q">Why is payment on January 10 instead of today?</span>
-              <span class="cq16-faq-plus" aria-hidden="true">+</span>
+          <article class="cq19-faq-item" id="cq19-faq-item-15" data-cat="money" data-open="false">
+            <button type="button" class="cq19-faq-trigger" aria-expanded="false" aria-controls="cq19-faq-body-15">
+              <span class="cq19-faq-q">Why is payment on January 10 instead of today?</span>
+              <span class="cq19-faq-plus" aria-hidden="true">+</span>
             </button>
-            <div class="cq16-faq-body" id="cq16-faq-body-15">
-              <div class="cq16-faq-answer-card">
-                <span class="cq16-qa-kicker">Question 16 of 21</span>
+            <div class="cq19-faq-body" id="cq19-faq-body-15">
+              <div class="cq19-faq-answer-card">
+                <span class="cq19-qa-kicker">Question 16 of 21</span>
                 <p>With the holidays coming up, we do not want to ask anyone to spend money during December. Claiming your seat is completely free and holds your place in line, which is guaranteed if the cohort goes ahead. On January 10, the order email goes out to the whole waitlist, and anyone on the waitlist can order during the open window, with claimed seats going first.</p>
               </div>
             </div>
           </article>
-          <article class="cq16-faq-item" id="cq16-faq-item-16" data-cat="money" data-open="false">
-            <button type="button" class="cq16-faq-trigger" aria-expanded="false" aria-controls="cq16-faq-body-16">
-              <span class="cq16-faq-q">What if I claim a seat and change my mind?</span>
-              <span class="cq16-faq-plus" aria-hidden="true">+</span>
+          <article class="cq19-faq-item" id="cq19-faq-item-16" data-cat="money" data-open="false">
+            <button type="button" class="cq19-faq-trigger" aria-expanded="false" aria-controls="cq19-faq-body-16">
+              <span class="cq19-faq-q">What if I claim a seat and change my mind?</span>
+              <span class="cq19-faq-plus" aria-hidden="true">+</span>
             </button>
-            <div class="cq16-faq-body" id="cq16-faq-body-16">
-              <div class="cq16-faq-answer-card">
-                <span class="cq16-qa-kicker">Question 17 of 21</span>
+            <div class="cq19-faq-body" id="cq19-faq-body-16">
+              <div class="cq19-faq-answer-card">
+                <span class="cq19-qa-kicker">Question 17 of 21</span>
                 <p>Claiming a seat is completely free and nothing is owed. Nothing is charged unless the cohort goes ahead and you buy a kit. If you decide not to order during the January window, you simply do not pay anything and do not receive a kit.</p>
               </div>
             </div>
           </article>
-          <article class="cq16-faq-item" id="cq16-faq-item-17" data-cat="money" data-open="false">
-            <button type="button" class="cq16-faq-trigger" aria-expanded="false" aria-controls="cq16-faq-body-17">
-              <span class="cq16-faq-q">When is the Cioré phone coming out, and why not launch phone preorders now?</span>
-              <span class="cq16-faq-plus" aria-hidden="true">+</span>
+          <article class="cq19-faq-item" id="cq19-faq-item-17" data-cat="money" data-open="false">
+            <button type="button" class="cq19-faq-trigger" aria-expanded="false" aria-controls="cq19-faq-body-17">
+              <span class="cq19-faq-q">When is the Cioré phone coming out, and why not launch phone preorders now?</span>
+              <span class="cq19-faq-plus" aria-hidden="true">+</span>
             </button>
-            <div class="cq16-faq-body" id="cq16-faq-body-17">
-              <div class="cq16-faq-answer-card">
-                <span class="cq16-qa-kicker">Question 18 of 21</span>
+            <div class="cq19-faq-body" id="cq19-faq-body-17">
+              <div class="cq19-faq-answer-card">
+                <span class="cq19-qa-kicker">Question 18 of 21</span>
                 <p>We are targeting Q2 to Q3 2027 for launch. We are not taking phone preorder money before our physical hardware is complete, and phone preorders are separate and come later.</p>
               </div>
             </div>
           </article>
-          <article class="cq16-faq-item" id="cq16-faq-item-18" data-cat="basics" data-open="false">
-            <button type="button" class="cq16-faq-trigger" aria-expanded="false" aria-controls="cq16-faq-body-18">
-              <span class="cq16-faq-q">Why should I trust a company without a finished phone?</span>
-              <span class="cq16-faq-plus" aria-hidden="true">+</span>
+          <article class="cq19-faq-item" id="cq19-faq-item-18" data-cat="basics" data-open="false">
+            <button type="button" class="cq19-faq-trigger" aria-expanded="false" aria-controls="cq19-faq-body-18">
+              <span class="cq19-faq-q">Why should I trust a company without a finished phone?</span>
+              <span class="cq19-faq-plus" aria-hidden="true">+</span>
             </button>
-            <div class="cq16-faq-body" id="cq16-faq-body-18">
-              <div class="cq16-faq-answer-card">
-                <span class="cq16-qa-kicker">Question 19 of 21</span>
+            <div class="cq19-faq-body" id="cq19-faq-body-18">
+              <div class="cq19-faq-answer-card">
+                <span class="cq19-qa-kicker">Question 19 of 21</span>
                 <p>We have communicated openly with our waitlist from the very beginning, frequently and consistently sharing progress updates, hardware decisions, and honest answers as we build. Claiming a seat is completely free, and you never pay anything unless the cohort reaches its minimum and you choose to order a kit.</p>
               </div>
             </div>
           </article>
-          <article class="cq16-faq-item" id="cq16-faq-item-19" data-cat="sensor" data-open="false">
-            <button type="button" class="cq16-faq-trigger" aria-expanded="false" aria-controls="cq16-faq-body-19">
-              <span class="cq16-faq-q">Does the TAPP label record GPS or require an app?</span>
-              <span class="cq16-faq-plus" aria-hidden="true">+</span>
+          <article class="cq19-faq-item" id="cq19-faq-item-19" data-cat="sensor" data-open="false">
+            <button type="button" class="cq19-faq-trigger" aria-expanded="false" aria-controls="cq19-faq-body-19">
+              <span class="cq19-faq-q">Does the TAPP label record GPS or require an app?</span>
+              <span class="cq19-faq-plus" aria-hidden="true">+</span>
             </button>
-            <div class="cq16-faq-body" id="cq16-faq-body-19">
-              <div class="cq16-faq-answer-card">
-                <span class="cq16-qa-kicker">Question 20 of 21</span>
+            <div class="cq19-faq-body" id="cq19-faq-body-19">
+              <div class="cq19-faq-answer-card">
+                <span class="cq19-qa-kicker">Question 20 of 21</span>
                 <p>No. The label records air temperature only and never location, and it reads from any modern smartphone with a tap, according to TAPP, with no app or account needed.</p>
               </div>
             </div>
           </article>
-          <article class="cq16-faq-item" id="cq16-faq-item-20" data-cat="powerbank" data-open="false">
-            <button type="button" class="cq16-faq-trigger" aria-expanded="false" aria-controls="cq16-faq-body-20">
-              <span class="cq16-faq-q">How does the Gomi power bank charge, and what comes with it?</span>
-              <span class="cq16-faq-plus" aria-hidden="true">+</span>
+          <article class="cq19-faq-item" id="cq19-faq-item-20" data-cat="powerbank" data-open="false">
+            <button type="button" class="cq19-faq-trigger" aria-expanded="false" aria-controls="cq19-faq-body-20">
+              <span class="cq19-faq-q">How does the Gomi power bank charge, and what comes with it?</span>
+              <span class="cq19-faq-plus" aria-hidden="true">+</span>
             </button>
-            <div class="cq16-faq-body" id="cq16-faq-body-20">
-              <div class="cq16-faq-answer-card">
-                <span class="cq16-qa-kicker">Question 21 of 21</span>
+            <div class="cq19-faq-body" id="cq19-faq-body-20">
+              <div class="cq19-faq-answer-card">
+                <span class="cq19-qa-kicker">Question 21 of 21</span>
                 <p>Each power bank recharges via USB and comes with a charging cable included in the box.</p>
               </div>
             </div>
           </article>
         </div>
-        <p class="cq16-faq-scroll-hint">Scroll inside box for more questions</p>
+        <p class="cq19-faq-scroll-hint">Scroll inside box for more questions</p>
       </div>
     </div>
   </section>
@@ -2042,7 +2132,6 @@
 (function () {
   'use strict';
 
-  /* ── CONFIGURATION: Paste your Google Apps Script Web App URL below ── */
   var GOOGLE_SHEETS_WEB_APP_URL = 'https://script.google.com/macros/s/AKfycbz7nNSbL771JWhgNDPij_LcuiAZmi6Ju9pv3BDXC6JUnCjo6lxTnBXuH3Exz5Cn7t-k/exec';
   var GOAL_TARGET = 2500;
   var STORAGE_KEY = 'ciore_biothermic_live_v1';
@@ -2079,7 +2168,6 @@
     ID_TO_NAME[COUNTRY_META[name].id] = name;
   });
 
-  /* Starts at ZERO (no hardcoded test names, emails, or fake counts in repo) */
   function loadLocalState() {
     try {
       var saved = JSON.parse(localStorage.getItem(STORAGE_KEY));
@@ -2134,9 +2222,7 @@
         renderDashboard();
         if (window.refreshCioreGlobe) window.refreshCioreGlobe();
       })
-      .catch(function () {
-        /* Fallback to local state if offline */
-      });
+      .catch(function () {});
   }
 
   function getClaimedMap() {
@@ -2172,7 +2258,7 @@
 
     if (appState.submissions.length === 0) {
       var empty = document.createElement('div');
-      empty.className = 'cq16-feed-empty';
+      empty.className = 'cq19-feed-empty';
       empty.textContent = 'Be the first to claim a seat and light up your country.';
       feedEl.appendChild(empty);
       return;
@@ -2180,7 +2266,7 @@
 
     appState.submissions.slice(0, 5).forEach(function (sub) {
       var row = document.createElement('div');
-      row.className = 'cq16-feed-item';
+      row.className = 'cq19-feed-item';
 
       var leftSpan = document.createElement('span');
       var strongEl = document.createElement('strong');
@@ -2215,10 +2301,10 @@
     var svg = d3.select('#cbCountryGlobe');
     var width = 440;
     var height = 440;
-    var tooltip = document.getElementById('cq16GlobeTooltip');
+    var tooltip = document.getElementById('cq19GlobeTooltip');
 
     var defs = svg.append('defs');
-    var filter = defs.append('filter').attr('id', 'cq16ChartreuseGlow');
+    var filter = defs.append('filter').attr('id', 'cq19ChartreuseGlow');
     filter.append('feGaussianBlur').attr('stdDeviation', '2.5').attr('result', 'coloredBlur');
     var feMerge = filter.append('feMerge');
     feMerge.append('feMergeNode').attr('in', 'coloredBlur');
@@ -2289,7 +2375,7 @@
           })
           .attr('filter', function (d) {
             var cid = String(d.id).padStart(3, '0');
-            return claimed[cid] ? 'url(#cq16ChartreuseGlow)' : null;
+            return claimed[cid] ? 'url(#cq19ChartreuseGlow)' : null;
           });
       }
       updateBeacons();
@@ -2374,9 +2460,9 @@
     });
   }
 
-  document.querySelectorAll('#cq16RegionControls .cq16-region-btn[data-rot]').forEach(function (btn) {
+  document.querySelectorAll('#cq19RegionControls .cq19-region-btn[data-rot]').forEach(function (btn) {
     btn.addEventListener('click', function () {
-      document.querySelectorAll('#cq16RegionControls .cq16-region-btn[data-rot]').forEach(function (b) {
+      document.querySelectorAll('#cq19RegionControls .cq19-region-btn[data-rot]').forEach(function (b) {
         b.classList.remove('active');
       });
       btn.classList.add('active');
@@ -2385,7 +2471,7 @@
     });
   });
 
-  var spinBtn = document.getElementById('cq16AutoSpinBtn');
+  var spinBtn = document.getElementById('cq19AutoSpinBtn');
   if (!autoSpin) {
     spinBtn.textContent = 'Auto Spin: Off';
     spinBtn.classList.remove('active');
@@ -2397,8 +2483,8 @@
   });
 
   /* FOUR TABS (Keyboard Accessible) */
-  var tabBtns = Array.prototype.slice.call(document.querySelectorAll('#ciore-quickview-v16-root .cq16-tab-btn'));
-  var tabPanels = Array.prototype.slice.call(document.querySelectorAll('#ciore-quickview-v16-root .cq16-tabpanel'));
+  var tabBtns = Array.prototype.slice.call(document.querySelectorAll('#ciore-quickview-v19-root .cq19-tab-btn'));
+  var tabPanels = Array.prototype.slice.call(document.querySelectorAll('#ciore-quickview-v19-root .cq19-tabpanel'));
 
   function activateTab(idx, focusTab) {
     if (idx < 0 || idx >= tabBtns.length) return;
@@ -2438,8 +2524,8 @@
   });
 
   /* PRICE INFO CIRCLE POPOVER */
-  var priceInfoBtn = document.getElementById('cq16PriceInfoBtn');
-  var pricePopover = document.getElementById('cq16PricePopover');
+  var priceInfoBtn = document.getElementById('cq19PriceInfoBtn');
+  var pricePopover = document.getElementById('cq19PricePopover');
   if (priceInfoBtn && pricePopover) {
     priceInfoBtn.addEventListener('click', function () {
       var isOpen = pricePopover.classList.toggle('open');
@@ -2448,9 +2534,9 @@
   }
 
   /* MAKERS TAPPABLE CARDS (Inside The Kit Tab) */
-  var makerCards = Array.prototype.slice.call(document.querySelectorAll('#cq16MakersGrid .cq16-maker-card'));
+  var makerCards = Array.prototype.slice.call(document.querySelectorAll('#cq19MakersGrid .cq19-maker-card'));
   makerCards.forEach(function (card) {
-    var btn = card.querySelector('.cq16-maker-trigger');
+    var btn = card.querySelector('.cq19-maker-trigger');
     if (!btn) return;
     btn.addEventListener('click', function () {
       var isOpen = card.getAttribute('data-open') === 'true';
@@ -2461,9 +2547,9 @@
   });
 
   /* FAQ TOPIC FILTER + COMPACT SCROLLABLE ACCORDION (ALL CLOSED BY DEFAULT) */
-  var faqItems = Array.prototype.slice.call(document.querySelectorAll('#cq16FaqList .cq16-faq-item'));
-  var faqCatBtns = Array.prototype.slice.call(document.querySelectorAll('#cq16FaqCats .cq16-faq-cat-btn'));
-  var faqScrollBox = document.getElementById('cq16FaqList');
+  var faqItems = Array.prototype.slice.call(document.querySelectorAll('#cq19FaqList .cq19-faq-item'));
+  var faqCatBtns = Array.prototype.slice.call(document.querySelectorAll('#cq19FaqCats .cq19-faq-cat-btn'));
+  var faqScrollBox = document.getElementById('cq19FaqList');
 
   function filterFaqCategory(cat) {
     faqCatBtns.forEach(function (b) {
@@ -2485,8 +2571,8 @@
   function openFaqItem(idxStr, shouldScroll) {
     filterFaqCategory('all');
     faqItems.forEach(function (item) {
-      var isTarget = item.id === 'cq16-faq-item-' + idxStr;
-      var btn = item.querySelector('.cq16-faq-trigger');
+      var isTarget = item.id === 'cq19-faq-item-' + idxStr;
+      var btn = item.querySelector('.cq19-faq-trigger');
       item.setAttribute('data-open', String(isTarget));
       if (btn) btn.setAttribute('aria-expanded', String(isTarget));
       if (isTarget && shouldScroll && faqScrollBox) {
@@ -2497,7 +2583,7 @@
   }
 
   faqItems.forEach(function (item) {
-    var btn = item.querySelector('.cq16-faq-trigger');
+    var btn = item.querySelector('.cq19-faq-trigger');
     if (!btn) return;
     btn.addEventListener('click', function () {
       var isOpen = item.getAttribute('data-open') === 'true';
@@ -2519,8 +2605,8 @@
   var seatFormEl     = document.getElementById('cbSeatForm');
   var loadingPanelEl = document.getElementById('cbLoadingPanel');
   var confirmPanelEl = document.getElementById('cbConfirmPanel');
-  var errorBoxEl     = document.getElementById('cq16FormError');
-  var claimHeadingEl = document.querySelector('#cbClaimSection .cq16-form-card h2');
+  var errorBoxEl     = document.getElementById('cq19FormError');
+  var claimHeadingEl = document.querySelector('#cbClaimSection .cq19-form-card h2');
   var isSubmitting   = false;
   var lastSubmitTs   = 0;
 
@@ -2640,7 +2726,6 @@
           showFormError('Network error while saving your seat. Please try again.');
         });
     } else {
-      /* Local mode until Google Sheets Web App URL is connected */
       appState.seatsClaimed += 1;
       var newSeat = appState.seatsClaimed;
       appState.submissions.unshift({
@@ -2662,7 +2747,7 @@
   });
 
   document.getElementById('cbViewGlobeBtn').addEventListener('click', function () {
-    document.getElementById('cq16HeroTop').scrollIntoView({ behavior: prefersReducedMotion ? 'auto' : 'smooth' });
+    document.getElementById('cq19HeroTop').scrollIntoView({ behavior: prefersReducedMotion ? 'auto' : 'smooth' });
   });
 
   renderDashboard();
@@ -2672,4 +2757,3 @@
 </script>
 </body>
 </html>
-```[cite: 21]
