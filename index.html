@@ -2607,19 +2607,32 @@
     }
   }
 
+  /* Full per-country seat counts sent by the sheet (null if the sheet does not send them) */
+  function cleanCountryMap(obj) {
+    if (!obj || typeof obj !== 'object' || Array.isArray(obj)) return null;
+    var out = {};
+    Object.keys(obj).forEach(function (name) {
+      var n = Number(obj[name]);
+      if (COUNTRY_META[name] && n > 0) out[name] = n;
+    });
+    return out;
+  }
+
   function loadLocalState() {
     try {
       var saved = JSON.parse(localStorage.getItem(STORAGE_KEY));
       if (saved && Array.isArray(saved.submissions)) {
         return {
           seatsClaimed: Number(saved.seatsClaimed) || saved.submissions.length,
-          submissions: saved.submissions
+          submissions: saved.submissions,
+          byCountry: cleanCountryMap(saved.byCountry)
         };
       }
     } catch (e) {}
     return {
       seatsClaimed: 0,
-      submissions: []
+      submissions: [],
+      byCountry: null
     };
   }
 
@@ -2656,7 +2669,8 @@
           });
         appState = {
           seatsClaimed: Math.max(0, Number(data.totalSeats) || 0),
-          submissions: cleanSubmissions
+          submissions: cleanSubmissions,
+          byCountry: cleanCountryMap(data.byCountry)
         };
         saveLocalState();
         renderDashboard();
@@ -2668,6 +2682,14 @@
   function getClaimedMap() {
     var countsById = {};
     var countsByName = {};
+    if (appState.byCountry) {
+      Object.keys(appState.byCountry).forEach(function (name) {
+        if (!COUNTRY_META[name]) return;
+        countsByName[name] = appState.byCountry[name];
+        countsById[COUNTRY_META[name].id] = appState.byCountry[name];
+      });
+      return { byId: countsById, byName: countsByName };
+    }
     appState.submissions.forEach(function (s) {
       if (!COUNTRY_META[s.country]) return;
       countsByName[s.country] = (countsByName[s.country] || 0) + 1;
@@ -2679,11 +2701,13 @@
 
   function renderDashboard() {
     var count = Math.max(0, appState.seatsClaimed);
-    var uniqueCountries = new Set(
-      appState.submissions
-        .filter(function (s) { return COUNTRY_META[s.country]; })
-        .map(function (s) { return s.country; })
-    ).size;
+    var uniqueCountries = appState.byCountry
+      ? Object.keys(appState.byCountry).length
+      : new Set(
+          appState.submissions
+            .filter(function (s) { return COUNTRY_META[s.country]; })
+            .map(function (s) { return s.country; })
+        ).size;
     var left = Math.max(0, GOAL_TARGET - count);
     var pct = Math.min(100, (count / GOAL_TARGET) * 100);
 
@@ -3128,6 +3152,7 @@
             var seatNum = Number(res.seat) || (appState.seatsClaimed + 1);
             if (Array.isArray(res.recent)) {
               appState = {
+                byCountry: cleanCountryMap(res.byCountry),
                 seatsClaimed: Math.max(0, Number(res.totalSeats) || seatNum),
                 submissions: res.recent
                   .filter(function (item) { return item && COUNTRY_META[item.country]; })
@@ -3142,6 +3167,7 @@
               };
             } else {
               appState.seatsClaimed = seatNum;
+              if (appState.byCountry) appState.byCountry[countryVal] = (appState.byCountry[countryVal] || 0) + 1;
               appState.submissions.unshift({ seat: seatNum, country: countryVal, time: 'Just now', at: Date.now() });
             }
             saveLocalState();
@@ -3168,6 +3194,7 @@
         });
     } else {
       appState.seatsClaimed += 1;
+      if (appState.byCountry) appState.byCountry[countryVal] = (appState.byCountry[countryVal] || 0) + 1;
       var newSeat = appState.seatsClaimed;
       appState.submissions.unshift({
         seat: newSeat,
